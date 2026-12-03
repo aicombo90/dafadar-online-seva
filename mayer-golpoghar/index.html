@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>মায়ের গল্পঘর — ভিডিও সেকশন</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Hind Siliguri', system-ui, sans-serif; background: #fff7ea; color: #222; min-height: 100vh; }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 28px 16px 48px; }
+  .logo { text-align: center; font-size: 44px; }
+  h1 { text-align: center; font-size: 26px; margin: 6px 0 4px; }
+  .sub { text-align: center; color: #777; font-size: 14px; margin-bottom: 24px; }
+  .card { background: #fff; border-radius: 16px; box-shadow: 0 4px 18px rgba(0,0,0,.08); padding: 20px; margin-bottom: 18px; }
+  .card h2 { font-size: 18px; margin-bottom: 12px; }
+  input { width: 100%; padding: 13px 14px; border: 1.5px solid #ddd; border-radius: 10px; font-size: 16px; margin-bottom: 12px; }
+  .btn { display: block; width: 100%; padding: 14px; border: none; border-radius: 10px; font-size: 17px; font-weight: 700; cursor: pointer; text-align: center; text-decoration: none; }
+  .btn-orange { background: #f06423; color: #fff; }
+  .btn-white { background: #fff; color: #f06423; border: 2px solid #f06423; }
+  .err { display: none; color: #c0392b; font-size: 14px; margin-bottom: 10px; text-align: center; }
+  .err.show { display: block; }
+  .hidden { display: none; }
+  .vitem { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 6px; border-bottom: 1px solid #eee; cursor: pointer; }
+  .vitem:last-child { border-bottom: none; }
+  .vitem .vt { font-weight: 700; font-size: 16px; }
+  .vitem .vtime { color: #888; font-size: 13px; white-space: nowrap; }
+  .desc { font-size: 15px; line-height: 1.65; color: #333; margin: 10px 0 18px; white-space: pre-line; }
+  .meta { color: #888; font-size: 13px; }
+  .back { background: none; border: none; color: #f06423; font-size: 15px; font-weight: 700; cursor: pointer; padding: 0 0 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="logo">🏠</div>
+  <h1>মায়ের গল্পঘর</h1>
+  <p class="sub">ভিডিও সেকশন</p>
+
+  <!-- Password gate: asks every time the section is opened -->
+  <div class="card" id="gateCard">
+    <h2>🔐 পাসওয়ার্ড দিন</h2>
+    <form onsubmit="return doOpen(event)">
+      <input type="password" id="gatePass" placeholder="Password" autocomplete="off" required>
+      <div class="err" id="gateErr">ভুল পাসওয়ার্ড! আবার চেষ্টা করুন।</div>
+      <button type="submit" class="btn btn-orange">Open</button>
+    </form>
+  </div>
+
+  <!-- Video list -->
+  <div class="card hidden" id="listCard">
+    <h2>🎬 ভিডিও লিস্ট</h2>
+    <div id="videoList"></div>
+  </div>
+
+  <!-- Video detail -->
+  <div class="card hidden" id="detailCard">
+    <button class="back" onclick="showList()">← সব ভিডিও</button>
+    <h2 id="dTitle"></h2>
+    <div class="meta" id="dTime"></div>
+    <p class="desc" id="dDesc"></p>
+    <a class="btn btn-orange" id="dBtn" href="#" target="_blank" rel="noopener">⬇ Click Here — Drive Link Download</a>
+  </div>
+</div>
+<script>
+  const SECTION_PASS = "Aship90*";
+  const VIDEOS = [
+    {
+      title: "এসি কীভাবে ঘর ঠান্ডা করে?",
+      time: "3 Dec 2026 • 9:26 AM",
+      desc: "এসি আসলে ঠান্ডা তৈরি করে না! তাহলে বাইরে ৪০ ডিগ্রি গরমে তোমার ঘর ২৪ ডিগ্রি ঠান্ডা হয় কীভাবে? এই ভিডিওতে দেখো এসির ভিতরের অসাধারণ বিজ্ঞান — ইভাপোরেটর, কম্প্রেসর, কনডেনসার আর এক্সপ্যানশন ভালভ মিলে কীভাবে ঘরের তাপ বাইরে বের করে দেয়!\nএমন অজানা বিজ্ঞান ও ইঞ্জিনিয়ারিংয়ের রহস্য জানতে মায়ের গল্পঘর সাবস্ক্রাইব করুন।",
+      link: "https://drive.google.com/file/d/1Hlrg8z6ov1zKZhgwWYHpVCJAxVkmdmiC/view?usp=drivesdk"
+    }
+  ];
+  function doOpen(e) {
+    e.preventDefault();
+    const pass = document.getElementById('gatePass').value;
+    if (pass === SECTION_PASS) {
+      document.getElementById('gateErr').classList.remove('show');
+      document.getElementById('gateCard').classList.add('hidden');
+      renderList();
+      document.getElementById('listCard').classList.remove('hidden');
+    } else {
+      document.getElementById('gateErr').classList.add('show');
+    }
+    return false;
+  }
+  function renderList() {
+    const box = document.getElementById('videoList');
+    box.innerHTML = '';
+    VIDEOS.forEach((v, i) => {
+      const d = document.createElement('div');
+      d.className = 'vitem';
+      d.innerHTML = '<span class="vt"></span><span class="vtime"></span>';
+      d.querySelector('.vt').textContent = (i + 1) + '. ' + v.title;
+      d.querySelector('.vtime').textContent = v.time;
+      d.onclick = () => showDetail(i);
+      box.appendChild(d);
+    });
+  }
+  function showDetail(i) {
+    const v = VIDEOS[i];
+    document.getElementById('dTitle').textContent = v.title;
+    document.getElementById('dTime').textContent = '🕐 আপলোড: ' + v.time;
+    document.getElementById('dDesc').textContent = v.desc;
+    document.getElementById('dBtn').href = v.link;
+    document.getElementById('listCard').classList.add('hidden');
+    document.getElementById('detailCard').classList.remove('hidden');
+  }
+  function showList() {
+    document.getElementById('detailCard').classList.add('hidden');
+    document.getElementById('listCard').classList.remove('hidden');
+  }
+</script>
+</body>
+</html>
