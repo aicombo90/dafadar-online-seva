@@ -240,6 +240,16 @@
   .btn-next.disabled {
     background:#c9c9c9; color:#f5f5f5; cursor:default; box-shadow:none;
   }
+  /* Home: saved-draft badge on the Saved Drafts row + delete-draft link */
+  .home-row-badge {
+    flex:none; font-size:11.5px; font-weight:700; color:#e85d15;
+    background:#fdeeda; border-radius:999px; padding:4px 9px; white-space:nowrap;
+  }
+  .draft-del {
+    display:block; margin:10px auto 0; background:none; border:none; cursor:pointer;
+    color:#c0392b; font-size:13px; font-weight:700; font-family:inherit;
+    text-decoration:underline; padding:4px 8px;
+  }
 
   /* ---------- Success screen extra button ---------- */
   .success-officer {
@@ -306,8 +316,10 @@
       <div class="home-row" id="row-drafts">
         <div class="home-row-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#f26a21" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div>
         <div class="home-row-txt">Saved Drafts</div>
+        <div class="home-row-badge" id="draft-badge" style="display:none;"></div>
         <div class="home-row-chev">›</div>
       </div>
+      <button class="draft-del" id="btn-del-draft" style="display:none;">Delete draft</button>
     </div>
 
     <button class="btn-next home-start disabled" id="btn-start" disabled>Next<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
@@ -584,10 +596,12 @@
 
   <!-- Bottom button bars -->
   <div class="navbar" id="nav-1">
+    <button class="btn-draft" id="draft-1">Save Draft</button>
     <button class="btn-next" id="next-1">Next<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
   </div>
   <div class="navbar" id="nav-2">
     <button class="btn-back" id="back-2"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#e85d15" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>Back</button>
+    <button class="btn-draft" id="draft-2">Save Draft</button>
     <button class="btn-next" id="next-2">Next<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
   </div>
   <div class="navbar" id="nav-3">
@@ -648,13 +662,108 @@
     toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 1600);
   }
 
-  // Save Draft toast
-  document.getElementById('draft-3').addEventListener('click', function(){ showToast('Draft saved'); });
+  // ---------- Real draft saving (localStorage) ----------
+  // The whole form state (typed values, chip selections, simulated uploads
+  // and the statement checkbox) can be saved on this device and re-opened
+  // later from Home -> Saved Drafts, so the form can be pre-filled before
+  // recording and then simply stepped through on camera. The draft lives
+  // only in this browser (localStorage, same origin) and survives reloads.
+  var DRAFT_KEY = 'bharsha_demo_draft';
+
+  function collectState() {
+    var inputs = [];
+    document.querySelectorAll('#screen-1 input.inp, #screen-2 input.inp').forEach(function(i){ inputs.push(i.value); });
+    var chips = [];
+    document.querySelectorAll('.chips').forEach(function(g){
+      var sel = [];
+      g.querySelectorAll('.chip').forEach(function(c, idx){ if (c.classList.contains('sel')) sel.push(idx); });
+      chips.push(sel);
+    });
+    var docs = [];
+    document.querySelectorAll('.doc .pending').forEach(function(p){ docs.push(p.classList.contains('uploaded')); });
+    return {
+      v: 1,
+      savedAt: Date.now(),
+      inputs: inputs,
+      chips: chips,
+      docs: docs,
+      verify: document.getElementById('verify-chk').checked
+    };
+  }
+
+  function applyState(st) {
+    document.querySelectorAll('#screen-1 input.inp, #screen-2 input.inp').forEach(function(inp, i){
+      inp.value = (st.inputs && st.inputs[i]) || '';
+    });
+    document.querySelectorAll('.chips').forEach(function(g, gi){
+      var sel = (st.chips && st.chips[gi]) || [];
+      g.querySelectorAll('.chip').forEach(function(c, ci){
+        c.classList.toggle('sel', sel.indexOf(ci) !== -1);
+      });
+    });
+    document.querySelectorAll('.doc .pending').forEach(function(p, i){
+      var up = !!(st.docs && st.docs[i]);
+      p.classList.toggle('uploaded', up);
+      p.textContent = up ? 'UPLOADED ✓' : 'PENDING';
+    });
+    updateCount();
+    document.getElementById('verify-chk').checked = !!st.verify;
+  }
+
+  function readDraft() {
+    try {
+      var raw = localStorage.getItem(DRAFT_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) { return null; }
+  }
+
+  function fmtTime(ts) {
+    var d = new Date(ts);
+    return d.toLocaleDateString([], {day:'numeric', month:'short'}) + ', ' +
+           d.toLocaleTimeString([], {hour:'numeric', minute:'2-digit'});
+  }
+
+  function updateDraftUI() {
+    var st = readDraft();
+    var badge = document.getElementById('draft-badge');
+    var del = document.getElementById('btn-del-draft');
+    if (st && st.savedAt) {
+      badge.textContent = 'Saved ' + fmtTime(st.savedAt);
+      badge.style.display = '';
+      del.style.display = '';
+      document.querySelectorAll('.notsaved').forEach(function(el){
+        el.textContent = 'Draft saved • ' + fmtTime(st.savedAt);
+      });
+    } else {
+      badge.style.display = 'none';
+      del.style.display = 'none';
+      document.querySelectorAll('.notsaved').forEach(function(el){ el.textContent = 'Not saved yet'; });
+    }
+  }
+
+  function saveDraft() {
+    try { localStorage.setItem(DRAFT_KEY, JSON.stringify(collectState())); } catch (e) {}
+    updateDraftUI();
+    showToast('Draft saved');
+  }
+
+  ['draft-1', 'draft-2', 'draft-3'].forEach(function(id){
+    document.getElementById(id).addEventListener('click', saveDraft);
+  });
+
+  document.getElementById('btn-del-draft').addEventListener('click', function(){
+    try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+    updateDraftUI();
+    showToast('Draft deleted');
+  });
+
+  updateDraftUI();
 
   // Home screen: tapping "New Verification" selects it — the row lights up
   // and the Next button turns active orange; only then does Next enter the
   // wizard. Tapping the row again deselects it and Next greys out again.
-  // "Saved Drafts" is not selectable: it only shows the toast, never enables Next.
+  // "Saved Drafts" is not selectable either: tapping it opens the saved
+  // draft (see below) and it never enables Next.
   var homeSelected = false;
   var btnStart = document.getElementById('btn-start');
   var rowNew = document.getElementById('row-new');
@@ -665,7 +774,15 @@
     btnStart.classList.toggle('disabled', !homeSelected);
   });
   btnStart.addEventListener('click', function(){ if (homeSelected) setStep(1); });
-  document.getElementById('row-drafts').addEventListener('click', function(){ showToast('No saved drafts'); });
+  // Saved Drafts: with a draft on this device, restore everything and enter
+  // the wizard at Step 1; without one, just show the toast.
+  document.getElementById('row-drafts').addEventListener('click', function(){
+    var st = readDraft();
+    if (!st) { showToast('No saved drafts'); return; }
+    applyState(st);
+    setStep(1);
+    showToast('Draft loaded');
+  });
 
   // Success screen -> imagined officer dashboard, and back
   document.getElementById('btn-officer').addEventListener('click', function(){ setStep(5); });
