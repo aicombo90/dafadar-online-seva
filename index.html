@@ -920,6 +920,8 @@
         .tool-thumb { display: block; width: 100%; height: 130px; object-fit: cover; object-position: center 30%; border-radius: 8px; border: 1px solid var(--border); }
         .tool-col .btn { padding: 10px; }
         .rmbg-icon { background: linear-gradient(135deg,#4ade80,#15803d); }
+        .photohd-icon { background: linear-gradient(135deg,#f59e0b,#dc2626); }
+        .photohd-note { font-size: 12px; color: #64748b; line-height: 1.5; margin-top: 10px; }
         .rmbg-stage { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 15px 0; }
         .rmbg-box { border: 2px dashed var(--border); border-radius: 8px; min-height: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 13px; color: #64748b; padding: 6px; background-color: #f8fafc; }
         .rmbg-box.checker { background-image: linear-gradient(45deg,#d9dee5 25%,transparent 25%),linear-gradient(-45deg,#d9dee5 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#d9dee5 75%),linear-gradient(-45deg,transparent 75%,#d9dee5 75%); background-size: 16px 16px; background-position: 0 0,0 8px,8px -8px,-8px 0; background-color: #fff; }
@@ -1382,8 +1384,8 @@ body[data-theme="dark"] .yt-tutorial-box{border-color:#3b5a9e;background:#101a30
         <h2 class="section-title" id="secTitle">Our Digital Services</h2>
         <p class="section-subtitle">Click any tool below and start using it instantly</p>
                 <div class="cat-nav">
-            <a class="cat-card active" data-filter="all" href="#secTitle" onclick="return filterCategory('all')"><span class="cat-ico"><i class="fa-solid fa-border-all"></i></span><span>সব টুলস<small>৪২টি টুল • সব ক্যাটাগরির টুল একসাথে</small></span></a>
-            <a class="cat-card" data-filter="photo" href="#sec-photo" onclick="return filterCategory('photo')"><span class="cat-ico"><i class="fa-solid fa-camera-retro"></i></span><span>ফটোশপ টুলস<small>৪টি টুল • ছবি এডিট, পাসপোর্ট ফটো, ব্যাকগ্রাউন্ড রিমুভ</small></span></a>
+            <a class="cat-card active" data-filter="all" href="#secTitle" onclick="return filterCategory('all')"><span class="cat-ico"><i class="fa-solid fa-border-all"></i></span><span>সব টুলস<small>৪৩টি টুল • সব ক্যাটাগরির টুল একসাথে</small></span></a>
+            <a class="cat-card" data-filter="photo" href="#sec-photo" onclick="return filterCategory('photo')"><span class="cat-ico"><i class="fa-solid fa-camera-retro"></i></span><span>ফটোশপ টুলস<small>৫টি টুল • ছবি এডিট, পাসপোর্ট ফটো, ব্যাকগ্রাউন্ড রিমুভ, Photo HD</small></span></a>
             <a class="cat-card" data-filter="pdf" href="#sec-pdf" onclick="return filterCategory('pdf')"><span class="cat-ico"><i class="fa-solid fa-file-pdf"></i></span><span>PDF কনভার্টার টুলস<small>৩টি টুল • ছবি থেকে PDF, PDF কমপ্রেস</small></span></a>
             <a class="cat-card" data-filter="youtube" href="#sec-youtube" onclick="return filterCategory('youtube')"><span class="cat-ico"><i class="fa-brands fa-youtube"></i></span><span>YouTube টুলস<small>২টি টুল • থাম্বনেইল ডাউনলোড ও ভিডিও ট্যাগ</small></span></a>
             <a class="cat-card" data-filter="govt" href="#sec-govt" onclick="return filterCategory('govt')"><span class="cat-ico"><i class="fa-solid fa-landmark"></i></span><span>সরকারি সেবা ও পোর্টাল<small>১১টি টুল • প্রকল্পের স্ট্যাটাস ও অফিসিয়াল পোর্টাল লিংক</small></span></a>
@@ -1398,7 +1400,7 @@ body[data-theme="dark"] .yt-tutorial-box{border-color:#3b5a9e;background:#101a30
                 <div class="tool-section cat-section" id="sec-photo" data-cat="photo">
             <span class="section-kicker">Photo & Image</span>
             <h2 class="section-title"><i class="fa-solid fa-camera-retro"></i> ফটোশপ টুলস</h2>
-            <p class="section-subtitle">ছবি এডিট, পাসপোর্ট ফটো, ব্যাকগ্রাউন্ড রিমুভ — মোট ৪টি টুল</p>
+            <p class="section-subtitle">ছবি এডিট, পাসপোর্ট ফটো, ব্যাকগ্রাউন্ড রিমুভ, Photo HD — মোট ৫টি টুল</p>
             <div class="tools-grid" id="toolsGrid">
             <div class="tool-card" data-name="photoshop image editor ফটোশপ ছবি এডিট পাসপোর্ট সাইজ">
                 <div class="tool-card-top">
@@ -1424,6 +1426,18 @@ body[data-theme="dark"] .yt-tutorial-box{border-color:#3b5a9e;background:#101a30
                     <p>Remove the background of any photo in HD quality — perfect for documents, forms and profile pictures.</p>
                 <button class="btn tOpenBtn" onclick="openRmBgModal()">Open Tool</button>
                 </div>
+            <div class="tool-card" data-name="photo hd ai upscaler enhance ঝাপসা ফটো এইচডি পরিষ্কার ছবি বড় করা blur photo clear">
+                <div class="tool-card-top">
+                    <div class="tool-icon photohd-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                    <div class="tool-card-text">
+                        <span class="tool-tag">AI Tool</span>
+                        <h3>Photo HD করুন</h3>
+                    </div>
+                </div>
+                <div class="tool-banner" style="--tb1:#f59e0b;--tb2:#dc2626;"><i class="fa-solid fa-wand-magic-sparkles tb-bg"></i><span class="tb-cap">AI Photo HD</span><div class="tb-window"><div class="tb-dots"><span></span><span></span><span></span></div><div class="tb-ico"><i class="fa-solid fa-image"></i></div><div class="tb-lines"><span></span><span></span><span></span></div></div></div>
+                <p>ঝাপসা ফটো এক ক্লিকে HD — AI দিয়ে ছবি বড় ও পরিষ্কার করুন।</p>
+                <button class="btn tOpenBtn" onclick="openPhotoHdModal()">Open Tool</button>
+            </div>
             <div class="tool-card" data-name="image resizer compressor ছবি রিসাইজ কম্প্রেস সাইজ কমানো">
                 <div class="tool-card-top">
                     <div class="tool-icon img-icon"><i class="fa-solid fa-compress"></i></div>
@@ -2437,6 +2451,28 @@ body[data-theme="dark"] .yt-tutorial-box{border-color:#3b5a9e;background:#101a30
                     <button class="generate-btn" id="rmBgDlBtn" onclick="rmBgDownload()">Download</button>
                 </div>
             </div>
+        </div>
+    </div>
+
+    <div id="photoHdModal" class="modal">
+        <div class="modal-content wide">
+            <span class="close-btn" onclick="closePhotoHdModal()">&times;</span>
+            <h3 style="margin-bottom: 15px;">Photo HD করুন — AI দিয়ে ঝাপসা ফটো পরিষ্কার</h3>
+            <label for="photoHdUpload" class="upload-btn">ফটো বাছুন</label>
+            <input type="file" id="photoHdUpload" accept="image/png,image/jpeg,image/webp" style="display:none;" onchange="photoHdPick(event)">
+            <div class="rmbg-stage">
+                <div class="rmbg-box"><img id="photoHdBefore" alt="আসল ফটো"><span id="photoHdBeforePh">আসল ফটো</span></div>
+                <div class="rmbg-box"><img id="photoHdAfter" alt="HD ফটো"><span id="photoHdAfterPh">HD ফটো এখানে আসবে</span></div>
+            </div>
+            <div class="rmbg-info" id="photoHdInfo">ফটো বেছে “HD করুন” বাটনে এক ক্লিক করুন। ফটো আপনার ফোন/কম্পিউটারেই থাকবে, কোথাও আপলোড হবে না।</div>
+            <button class="generate-btn" id="photoHdBtn" onclick="photoHdRun()">HD করুন</button>
+            <div id="photoHdResult" style="display:none; margin-top:15px;">
+                <div class="rmbg-actions">
+                    <button class="generate-btn" onclick="photoHdDownload('jpg')">JPG ডাউনলোড</button>
+                    <button class="generate-btn" onclick="photoHdDownload('png')">PNG ডাউনলোড</button>
+                </div>
+            </div>
+            <div class="photohd-note">প্রথমবার AI মডেল নামতে একটু সময় লাগতে পারে; পরে একই ডিভাইসে দ্রুত চলবে। খুব বড় ফটো নিরাপদ সাইজে HD করা হবে, যাতে ফোন আটকে না যায়।</div>
         </div>
     </div>
 
@@ -4281,6 +4317,233 @@ body[data-theme="dark"] .yt-tutorial-box{border-color:#3b5a9e;background:#101a30
         }
 
         /* =============================================================
+           PHOTO HD - Real-ESRGAN general-x4v3, fully in-browser
+           Model is hosted in this repo as base64 text because the
+           publishing flow cannot upload binary files. It is decoded
+           locally and never sent anywhere with the customer's photo.
+        ============================================================= */
+        const PHOTO_HD_ORT_BASE = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/';
+        const PHOTO_HD_MODEL_PARTS = [1,2,3,4,5,6,7,8].map(function(n){
+            return 'assets/realesr-general-x4v3.part' + String(n).padStart(2, '0') + '.b64';
+        });
+        const PHOTO_HD_MODEL_BYTES = 4866420;
+        const PHOTO_HD_MODEL_SHA256 = '7b10e80021ec3e0ff35017ae5022791879d93a799b2e201e1010a37510202266';
+        const PHOTO_HD_ERROR_BN = 'দুঃখিত, ফটো HD করা যায়নি। ইন্টারনেট সংযোগ ঠিক আছে কিনা দেখে আবার চেষ্টা করুন। খুব বড় ফটো হলে একটু ছোট ফটো দিয়ে চেষ্টা করুন।';
+        let photoHdFile = null, photoHdOrigW = 0, photoHdOrigH = 0;
+        let photoHdResultCanvas = null, photoHdPreviewUrl = null, photoHdBusy = false;
+        let photoHdSessionPromise = null, photoHdProgressCb = null;
+
+        function openPhotoHdModal(){
+            document.getElementById('photoHdModal').style.display = 'block';
+            preloadPhotoHdModel();
+        }
+        function closePhotoHdModal(){ document.getElementById('photoHdModal').style.display = 'none'; }
+
+        function photoHdPlan(w, h){
+            const maxSide = 4096, maxPixels = 12000000;
+            let scale = Math.min(4, maxSide / Math.max(w, h), Math.sqrt(maxPixels / (w * h)));
+            if (!isFinite(scale) || scale <= 0) scale = 1;
+            const inW = Math.max(1, Math.round(w * scale / 4));
+            const inH = Math.max(1, Math.round(h * scale / 4));
+            return { inW: inW, inH: inH, outW: inW * 4, outH: inH * 4, scale: (inW * 4) / w, capped: scale < 3.99 };
+        }
+        function photoHdInfoText(plan){
+            let t = 'আসল ফটো: ' + photoHdOrigW + '×' + photoHdOrigH + ' px → HD ফটো: ' + plan.outW + '×' + plan.outH + ' px (প্রায় ' + plan.scale.toFixed(1) + ' গুণ)।';
+            if (plan.capped) t += ' ফটোটি বড় বলে ফোন/কম্পিউটার আটকে যাওয়া ঠেকাতে নিরাপদ সাইজে HD করা হবে।';
+            return t;
+        }
+        function photoHdPick(e){
+            const f = e.target.files[0]; if (!f) return;
+            if (f.size > 25 * 1024 * 1024) { showToast('ফটোর সাইজ 25MB-এর কম হতে হবে।', 'error'); return; }
+            photoHdFile = f; photoHdResultCanvas = null;
+            if (photoHdPreviewUrl) { URL.revokeObjectURL(photoHdPreviewUrl); photoHdPreviewUrl = null; }
+            const img = document.getElementById('photoHdBefore');
+            img.onload = function(){
+                photoHdOrigW = img.naturalWidth; photoHdOrigH = img.naturalHeight;
+                document.getElementById('photoHdInfo').textContent = photoHdInfoText(photoHdPlan(photoHdOrigW, photoHdOrigH));
+            };
+            img.src = URL.createObjectURL(f); img.style.display = 'block';
+            document.getElementById('photoHdBeforePh').style.display = 'none';
+            document.getElementById('photoHdAfter').style.display = 'none';
+            document.getElementById('photoHdAfterPh').style.display = 'block';
+            document.getElementById('photoHdResult').style.display = 'none';
+            preloadPhotoHdModel();
+        }
+
+        function photoHdLoadRuntime(){
+            if (window.ort) return Promise.resolve(window.ort);
+            if (photoHdLoadRuntime.promise) return photoHdLoadRuntime.promise;
+            photoHdLoadRuntime.promise = new Promise(function(resolve, reject){
+                const s = document.createElement('script');
+                s.src = PHOTO_HD_ORT_BASE + 'ort.wasm.min.js';
+                s.onload = function(){ window.ort ? resolve(window.ort) : reject(new Error('ORT missing')); };
+                s.onerror = function(){ photoHdLoadRuntime.promise = null; reject(new Error('ORT load failed')); };
+                document.head.appendChild(s);
+            });
+            return photoHdLoadRuntime.promise;
+        }
+        async function photoHdFetchModel(onProgress){
+            let text = '';
+            for (let p = 0; p < PHOTO_HD_MODEL_PARTS.length; p++) {
+                const res = await fetch(PHOTO_HD_MODEL_PARTS[p], { cache: 'force-cache' });
+                if (!res.ok) throw new Error('Model HTTP ' + res.status);
+                if (res.body && res.body.getReader) {
+                    const total = Number(res.headers.get('content-length')) || 0;
+                    const reader = res.body.getReader(), decoder = new TextDecoder();
+                    let received = 0;
+                    while (true) {
+                        const part = await reader.read();
+                        if (part.done) break;
+                        received += part.value.length;
+                        text += decoder.decode(part.value, { stream: true });
+                        if (onProgress && total) onProgress((p + Math.min(1, received / total)) / PHOTO_HD_MODEL_PARTS.length);
+                    }
+                    text += decoder.decode();
+                } else {
+                    text += await res.text();
+                    if (onProgress) onProgress((p + 1) / PHOTO_HD_MODEL_PARTS.length);
+                }
+            }
+            const b64 = text.replace(/\s+/g, '');
+            const bin = atob(b64);
+            if (bin.length !== PHOTO_HD_MODEL_BYTES) throw new Error('Model size mismatch');
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            if (window.crypto && crypto.subtle) {
+                const digest = await crypto.subtle.digest('SHA-256', bytes);
+                const hex = Array.from(new Uint8Array(digest)).map(function(x){ return x.toString(16).padStart(2, '0'); }).join('');
+                if (hex !== PHOTO_HD_MODEL_SHA256) throw new Error('Model checksum mismatch');
+            }
+            return bytes;
+        }
+        function preloadPhotoHdModel(onProgress){
+            if (onProgress) photoHdProgressCb = onProgress;
+            if (photoHdSessionPromise) return photoHdSessionPromise;
+            photoHdSessionPromise = (async function(){
+                const ort = await photoHdLoadRuntime();
+                ort.env.wasm.wasmPaths = PHOTO_HD_ORT_BASE;
+                ort.env.wasm.numThreads = 1; // GitHub Pages: no cross-origin isolation
+                ort.env.wasm.proxy = false;
+                const model = await photoHdFetchModel(function(frac){
+                    if (photoHdProgressCb) photoHdProgressCb(frac);
+                });
+                return await ort.InferenceSession.create(model, {
+                    executionProviders: ['wasm'],
+                    graphOptimizationLevel: 'all'
+                });
+            })();
+            photoHdSessionPromise.catch(function(){ photoHdSessionPromise = null; });
+            return photoHdSessionPromise;
+        }
+
+        async function photoHdRun(){
+            if (photoHdBusy) return;
+            if (!photoHdFile || !photoHdOrigW) { showToast('আগে একটি ফটো বাছুন।', 'error'); return; }
+            const btn = document.getElementById('photoHdBtn');
+            const spin = '<span class="loader-spinner" style="border-color:rgba(255,255,255,0.35);border-top-color:#fff;"></span> ';
+            photoHdBusy = true; btn.disabled = true;
+            btn.innerHTML = spin + 'প্রস্তুত হচ্ছে, একটু অপেক্ষা করুন...';
+            try {
+                const session = await preloadPhotoHdModel(function(frac){
+                    btn.innerHTML = spin + 'প্রস্তুত হচ্ছে, একটু অপেক্ষা করুন... ' + Math.round(frac * 100) + '%';
+                });
+                const plan = photoHdPlan(photoHdOrigW, photoHdOrigH);
+                const srcUrl = URL.createObjectURL(photoHdFile);
+                let srcImg;
+                try { srcImg = await rmBgLoadImg(srcUrl); } finally { URL.revokeObjectURL(srcUrl); }
+
+                const inputCanvas = document.createElement('canvas');
+                inputCanvas.width = plan.inW; inputCanvas.height = plan.inH;
+                const ictx = inputCanvas.getContext('2d', { willReadFrequently: true });
+                ictx.fillStyle = '#ffffff'; ictx.fillRect(0, 0, plan.inW, plan.inH);
+                ictx.imageSmoothingEnabled = true; ictx.imageSmoothingQuality = 'high';
+                ictx.drawImage(srcImg, 0, 0, plan.inW, plan.inH);
+
+                const outputCanvas = document.createElement('canvas');
+                outputCanvas.width = plan.outW; outputCanvas.height = plan.outH;
+                const octx = outputCanvas.getContext('2d', { willReadFrequently: true });
+
+                const core = 256, overlap = 16;
+                const tilesX = Math.ceil(plan.inW / core), tilesY = Math.ceil(plan.inH / core);
+                const totalTiles = tilesX * tilesY;
+                let doneTiles = 0;
+                btn.innerHTML = spin + 'HD করা হচ্ছে... 0%';
+
+                for (let ty = 0; ty < tilesY; ty++) {
+                    for (let tx = 0; tx < tilesX; tx++) {
+                        const cx = tx * core, cy = ty * core;
+                        const cw = Math.min(core, plan.inW - cx), ch = Math.min(core, plan.inH - cy);
+                        const x0 = Math.max(0, cx - overlap), y0 = Math.max(0, cy - overlap);
+                        const x1 = Math.min(plan.inW, cx + cw + overlap), y1 = Math.min(plan.inH, cy + ch + overlap);
+                        const tw = x1 - x0, th = y1 - y0;
+                        const tile = ictx.getImageData(x0, y0, tw, th).data;
+                        const input = new Float32Array(3 * tw * th);
+                        const plane = tw * th;
+                        for (let i = 0; i < plane; i++) {
+                            input[i] = tile[i * 4] / 255;
+                            input[plane + i] = tile[i * 4 + 1] / 255;
+                            input[plane * 2 + i] = tile[i * 4 + 2] / 255;
+                        }
+                        const feeds = {};
+                        feeds[session.inputNames[0]] = new window.ort.Tensor('float32', input, [1, 3, th, tw]);
+                        const results = await session.run(feeds);
+                        const out = results[session.outputNames[0]];
+                        const outW = out.dims[3], outH = out.dims[2], outPlane = outW * outH;
+                        const cropX = (cx - x0) * 4, cropY = (cy - y0) * 4;
+                        const cropW = cw * 4, cropH = ch * 4;
+                        const imgData = octx.createImageData(cropW, cropH);
+                        const d = imgData.data;
+                        for (let y = 0; y < cropH; y++) {
+                            const srcRow = (cropY + y) * outW + cropX;
+                            const dstRow = y * cropW;
+                            for (let x = 0; x < cropW; x++) {
+                                const si = srcRow + x, di = (dstRow + x) * 4;
+                                d[di] = Math.max(0, Math.min(255, Math.round(out.data[si] * 255)));
+                                d[di + 1] = Math.max(0, Math.min(255, Math.round(out.data[outPlane + si] * 255)));
+                                d[di + 2] = Math.max(0, Math.min(255, Math.round(out.data[outPlane * 2 + si] * 255)));
+                                d[di + 3] = 255;
+                            }
+                        }
+                        octx.putImageData(imgData, cx * 4, cy * 4);
+                        doneTiles++;
+                        btn.innerHTML = spin + 'HD করা হচ্ছে... ' + Math.round(doneTiles / totalTiles * 100) + '%';
+                        await new Promise(function(r){ setTimeout(r, 0); });
+                    }
+                }
+                inputCanvas.width = 0;
+                photoHdResultCanvas = outputCanvas;
+                const previewBlob = await new Promise(function(resolve, reject){
+                    outputCanvas.toBlob(function(b){ b ? resolve(b) : reject(new Error('preview')); }, 'image/jpeg', 0.92);
+                });
+                if (photoHdPreviewUrl) URL.revokeObjectURL(photoHdPreviewUrl);
+                photoHdPreviewUrl = URL.createObjectURL(previewBlob);
+                const after = document.getElementById('photoHdAfter');
+                after.src = photoHdPreviewUrl; after.style.display = 'block';
+                document.getElementById('photoHdAfterPh').style.display = 'none';
+                document.getElementById('photoHdResult').style.display = 'block';
+                document.getElementById('photoHdInfo').textContent = photoHdInfoText(plan) + ' HD তৈরি — এখন ডাউনলোড করুন।';
+                showToast('ফটো HD তৈরি!', 'success');
+            } catch (err) {
+                console.log(err);
+                showToast(PHOTO_HD_ERROR_BN, 'error');
+            }
+            photoHdBusy = false; btn.disabled = false; btn.innerHTML = 'HD করুন';
+        }
+        async function photoHdDownload(kind){
+            if (!photoHdResultCanvas) { showToast('আগে ফটো HD করুন।', 'error'); return; }
+            try {
+                const type = kind === 'png' ? 'image/png' : 'image/jpeg';
+                const blob = await new Promise(function(resolve, reject){
+                    photoHdResultCanvas.toBlob(function(b){ b ? resolve(b) : reject(new Error('download')); }, type, 0.95);
+                });
+                rmBgSave(blob, 'Dafadar_Photo_HD.' + (kind === 'png' ? 'png' : 'jpg'));
+            } catch (err) {
+                console.log(err);
+                showToast('ডাউনলোড করা যায়নি। আবার চেষ্টা করুন।', 'error');
+            }
+        }
+
+        /* =============================================================
            NEW TOOLS - GENERIC MODAL HELPERS
         ============================================================= */
         function openGenericModal(id){ document.getElementById(id).style.display = 'block'; }
@@ -4485,6 +4748,9 @@ body[data-theme="dark"] .yt-tutorial-box{border-color:#3b5a9e;background:#101a30
         {icon:'✨',title:'Background Remover',kw:['background','background remover','remove background','remove bg','bg remover','bg remove','ব্যাকগ্রাউন্ড','ব্যাকগ্রাউন্ড রিমুভ','ছবির পিছন','পিছনের ব্যাকগ্রাউন্ড','background hatao','ব্যাকগ্রাউন্ড সরাও','ব্যাকগ্রাউন্ড হটাও','transparent','ট্রান্সপারেন্ট','png banano','সাদা ব্যাকগ্রাউন্ড','white background','photo background','ছবির ব্যাকগ্রাউন্ড','background erase','ব্যাকগ্রাউন্ড মুছে','bg hatana','পিছন মুছে','background changer'],open:"openRmBgModal()",
          d_en:'Remove photo background in HD and download transparent PNG.',d_bn:'ছবির ব্যাকগ্রাউন্ড মুছে HD transparent PNG ডাউনলোড করো।',
          h_en:'Open the tool → upload image → background removed automatically → download.',h_bn:'টুল খোলো → ছবি দাও → ব্যাকগ্রাউন্ড মুছে যাবে → ডাউনলোড।'},
+        {icon:'✨',title:'Photo HD করুন',kw:['photo hd','hd photo','ai upscaler','image enhancer','photo enhance','blur photo clear','ঝাপসা ফটো','ফটো এইচডি','ছবি পরিষ্কার','photo clear','chobi hd','photo boro','ছবি বড় করা'],open:"openPhotoHdModal()",
+         d_en:'Make a blurry photo HD in one click with AI.',d_bn:'ঝাপসা ফটো এক ক্লিকে AI দিয়ে HD ও পরিষ্কার করো।',
+         h_en:'Open the tool → choose photo → tap HD করুন → download.',h_bn:'টুল খোলো → ফটো বাছো → HD করুন চাপো → ডাউনলোড করো।'},
         {icon:'🖼️',title:'Image Resizer & Compressor',kw:['resize','resizer','image resize','compress image','image compressor','ছবি ছোট','ছবি ছোট করো','রিসাইজ','ইমেজ রিসাইজ','image size','photo size','ছবির সাইজ','kb','কেবি','photo compress','ফটো কম্প্রেস','image ko chota','ছবি ছোট করা','reduce photo size','ফর্মের ছবি','form photo','20kb','ছবি কেবি','photo resize','ইমেজ কম্প্রেস','chobi choto','kb photo'],open:"openImgToolModal()",
          d_en:'Resize images to exact dimensions or KB — perfect for online forms.',d_bn:'ছবি নির্দিষ্ট সাইজ বা KB-তে ছোট করো — অনলাইন ফর্মের জন্য পারফেক্ট।',
          h_en:'Open the tool → upload image → set size → download.',h_bn:'টুল খোলো → ছবি দাও → সাইজ সেট করো → ডাউনলোড।'},
