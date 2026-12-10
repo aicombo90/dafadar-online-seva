@@ -5,6 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>অন্নপূর্ণা ভান্ডার: নভেম্বর-ডিসেম্বরে নতুন আবেদন — জনকল্যাণ শিবিরে ফর্ম মিলবে | DAFADAR ONLINE SEVA</title>
     <meta name="description" content="অন্নপূর্ণা ভান্ডারে নতুন আবেদন নভেম্বর-ডিসেম্বর ২০২৬-এ জনকল্যাণ শিবিরে। কারা আবেদন করতে পারবেন, কী কাগজপত্র লাগবে, আর যারা আবেদন করেও টাকা পাননি তাঁদের কী করা উচিত।">
+    <meta name="robots" content="max-image-preview:large">
+    <meta name="keywords" content="অন্নপূর্ণা ভান্ডার নতুন আবেদন, annapurna bhandar new apply, জনকল্যাণ শিবির, অন্নপূর্ণা ফর্ম ফিলাপ">
+    <meta property="og:image" content="https://aicombo90.github.io/dafadar-online-seva/assets/blog-thumbs/annapurna-new-apply.jpg">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="720">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="অন্নপূর্ণা ভান্ডার: নভেম্বর-ডিসেম্বরে নতুন আবেদন">
+    <meta name="twitter:description" content="অন্নপূর্ণা ভান্ডারে নতুন আবেদন নভেম্বর-ডিসেম্বর ২০২৬-এ জনকল্যাণ শিবিরে। কারা আবেদন করতে পারবেন, কী কাগজপত্র লাগবে, আর যারা আবেদন করেও টাকা পাননি তাঁদের কী করা উচিত।">
+    <meta name="twitter:image" content="https://aicombo90.github.io/dafadar-online-seva/assets/blog-thumbs/annapurna-new-apply.jpg">
     <link rel="canonical" href="https://aicombo90.github.io/dafadar-online-seva/blog/annapurna-new-apply-nov-dec.html">
     <meta property="og:title" content="অন্নপূর্ণা ভান্ডার: নভেম্বর-ডিসেম্বরে নতুন আবেদন">
     <meta property="og:description" content="জনকল্যাণ শিবিরে নতুন আবেদন। কাগজপত্র, স্ট্যাটাস যাচাই ও সতর্কতা — সব তথ্য বাংলায়।">
@@ -53,6 +62,22 @@
         .script-modal button { padding: 10px 20px; border: none; border-radius: 8px; background: #057a55; color: #fff; font-size: 16px; font-weight: 700; cursor: pointer; font-family: inherit; margin: 0 4px; }
         .script-modal button.script-cancel { background: #e2e8f0; color: #334155; }
         .script-modal #scriptErr { color: #c0392b; font-weight: 700; margin: 12px 0 0; }
+    
+        /* Discover + subscribe system */
+        .thumb { width: 100%; height: auto; display: block; }
+        .tags-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+        .tags-row .tag-chip { background: #eef4ff; color: #1d4ed8; font-size: 13px; font-weight: 700; padding: 4px 12px; border-radius: 20px; }
+        .sub-strip { background: #fff7ed; border: 2px solid #f59e0b; border-radius: 12px; padding: 16px; margin: 22px 0; text-align: center; }
+        .sub-strip p { margin: 0 0 12px; font-weight: 600; font-size: 16.5px; }
+        .sub-btn { display: inline-block; background: #ff0000; color: #fff !important; font-weight: 800; font-size: 19px; padding: 13px 34px; border-radius: 30px; text-decoration: none; box-shadow: 0 4px 14px rgba(255,0,0,.35); }
+        .sub-btn:hover, .sub-btn:active { background: #d90000; }
+        .sub-pop-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 1000; align-items: center; justify-content: center; padding: 18px; }
+        .sub-pop-overlay.show { display: flex; }
+        .sub-pop { background: #fff; border-radius: 16px; max-width: 420px; width: 100%; padding: 28px 22px 24px; text-align: center; position: relative; box-shadow: 0 18px 50px rgba(0,0,0,.35); animation: subpop-in .35s ease; font-family: 'Hind Siliguri', sans-serif; }
+        @keyframes subpop-in { from { transform: translateY(26px) scale(.96); opacity: 0; } to { transform: translateY(0) scale(1); opacity: 1; } }
+        .sub-pop p { font-size: 17px; font-weight: 600; margin: 0 0 16px; line-height: 1.7; color: #1e2433; }
+        .sub-pop-close { position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; border-radius: 50%; border: none; background: #f1f5f9; color: #334155; font-size: 17px; font-weight: 700; cursor: pointer; line-height: 1; font-family: inherit; }
+        .sub-pop-close:hover, .sub-pop-close:active { background: #e2e8f0; }
     </style>
     <script type="application/ld+json">
     {
@@ -80,6 +105,15 @@
         <button onclick="shareVia('copy')">📋 লিংক কপি</button>
     </div>
 
+    <div class="sub-pop-overlay" id="subPop" role="dialog" aria-modal="true" aria-label="সাবস্ক্রাইব করুন">
+        <div class="sub-pop">
+            <button class="sub-pop-close" id="subPopClose" aria-label="বন্ধ করুন">✕</button>
+            <p>তোমাদের জন্য অনেক কষ্ট করে সঠিক তথ্য জোগাড় করে পৌঁছে দিচ্ছি — প্লিজ সাবস্ক্রাইব করে নাও 🙏</p>
+            <a class="sub-btn" href="https://www.youtube.com/@dafadaronlineseva?sub_confirmation=1" target="_blank" rel="noopener">🔔 সাবস্ক্রাইব করো</a>
+        </div>
+    </div>
+
+
     <button class="script-float-btn" onclick="openScriptGate()" aria-label="Video">▶</button>
     <div id="scriptModal" class="script-modal-overlay" style="display:none;">
         <div class="script-modal">
@@ -94,6 +128,7 @@
         <span class="tag">সরকারি প্রকল্প</span>
         <h1>অন্নপূর্ণা ভান্ডার: নভেম্বর-ডিসেম্বরে নতুন আবেদন — জনকল্যাণ শিবিরে ফর্ম মিলবে</h1>
         <div class="date">২৫ অক্টোবর ২০২৬ · Dafadar Online Seva</div>
+        <div class="tags-row"><span class="tag-chip">#অন্নপূর্ণা ভান্ডার নতুন আবেদন</span><span class="tag-chip">#annapurna bhandar new apply</span><span class="tag-chip">#জনকল্যাণ শিবির</span><span class="tag-chip">#অন্নপূর্ণা ফর্ম ফিলাপ</span></div>
         <img src="../assets/blog-thumbs/annapurna-new-apply.jpg" alt="জনকল্যাণ শিবিরে অন্নপূর্ণা ভান্ডারের আবেদনপত্র জমা দিচ্ছেন মহিলারা" class="thumb">
 
         <p>অন্নপূর্ণা ভান্ডার নিয়ে দুই দলের মানুষ অপেক্ষায় আছেন — একদল <strong>নতুন করে আবেদন করতে চান</strong>, আরেকদল <strong>আগে আবেদন করেও এখনও একবারও টাকা পাননি</strong>। দুই দলের জন্যই নতুন খবর এসেছে। অল্প কথায় গুরুত্বপূর্ণ বিষয়গুলো জানিয়ে দিচ্ছি।</p>
@@ -136,6 +171,10 @@
         <p>যাঁরা আগে থেকেই আবেদন করে রেখেছেন, তাঁদের নতুন করে আবেদন শুরু হলেই <strong>আবার আবেদন করতে হবে, এমনটা নাও হতে পারে</strong>। হয়তো পুরনো আবেদনটাই যাচাই করে দেখা হবে, আর কোথাও কোনো সমস্যা থাকলে সেটা ঠিক করতে বলা হবে।</p>
         <p><strong>আমাদের পরামর্শ:</strong> নতুন আবেদন শুরু হলে প্রথমে <strong>নিজের আবেদনের স্ট্যাটাসটা যাচাই করে নিন</strong>। তারপর সেই সময় সরকার কী নির্দেশ দিচ্ছে, সেটা দেখে সিদ্ধান্ত নিন। স্ট্যাটাস দেখার পোর্টাল: socialregistry.wb.gov.in ও socialsecurity.wb.gov.in।</p>
 
+        <div class="sub-strip">
+            <p>তোমাদের জন্য অনেক কষ্ট করে সরকারি প্রকল্প-এর সঠিক তথ্য জোগাড় করে পৌঁছে দিচ্ছি — এমন আপডেট সবার আগে পেতে প্লিজ এই বাটনে ক্লিক করে সাবস্ক্রাইব করে নাও 🙏</p>
+            <a class="sub-btn" href="https://www.youtube.com/@dafadaronlineseva?sub_confirmation=1" target="_blank" rel="noopener">🔔 সাবস্ক্রাইব করো</a>
+        </div>
         <h2>⚠️ সতর্কতা</h2>
         <p>অন্নপূর্ণা ভান্ডারের নামে কোনো <strong>অজানা ওয়েবসাইটে ব্যক্তিগত তথ্য দেবেন না</strong>, কাউকে <strong>টাকা দিয়ে ফর্ম ফিলাপ</strong> করার চেষ্টা করবেন না, আর <strong>OTP কাউকে দেবেন না</strong> — সরকারি কর্মী ফোনে OTP চায় না। "ডবল টাকা" বা "₹৬,০০০ একসাথে" — এ ধরনের দাবি ভুয়ো।</p>
 
@@ -200,6 +239,10 @@
             <p style="margin:0">📺 <strong>ভিডিওতে দেখতে চান?</strong> আমাদের YouTube চ্যানেল সাবস্ক্রাইব করুন: <a href="https://www.youtube.com/@DafadarOnlineSeva" target="_blank" rel="noopener">@DafadarOnlineSeva</a></p>
         </div>
 
+        <div class="sub-strip">
+            <p>ভিডিওতে সহজ করে বুঝিয়ে দিই প্রতিটা আপডেট — চ্যানেলটা সাবস্ক্রাইব করে রাখো, পরের আপডেট মিস হবে না 🙏</p>
+            <a class="sub-btn" href="https://www.youtube.com/@dafadaronlineseva?sub_confirmation=1" target="_blank" rel="noopener">🔔 সাবস্ক্রাইব করো</a>
+        </div>
         <div class="like-row">
             <button class="like-btn" data-like-id="annapurna-new-apply-nov-dec" aria-label="Love this article">❤️ <span class="like-count">0</span></button>
             <span class="view-pill" data-view-id="annapurna-new-apply-nov-dec">👁️ <span class="view-count">0</span></span>
@@ -217,5 +260,29 @@
     function shareVia(w){const u=encodeURIComponent(location.href);const t=encodeURIComponent(((document.querySelector('h1')||{innerText:''}).innerText)+' | DAFADAR ONLINE SEVA');if(w==='whatsapp')open('https://wa.me/?text='+t+'%20'+u,'_blank');else if(w==='facebook')open('https://www.facebook.com/sharer/sharer.php?u='+u,'_blank');else if(w==='copy'){navigator.clipboard.writeText(location.href).then(()=>alert('লিংক কপি হয়েছে!'))}document.getElementById('shareMenu').style.display='none'}
     </script>
     <script type="module" src="../assets/site-likes.js"></script>
+
+    <script>
+    (function(){
+        var KEY='subPopClosed';
+        try{ if(sessionStorage.getItem(KEY)) return; }catch(e){}
+        var pop=document.getElementById('subPop');
+        if(!pop) return;
+        var firstTimer=null, cycleTimer=null;
+        function show(){ pop.classList.add('show'); }
+        function hide(){ pop.classList.remove('show'); }
+        function dismiss(){
+            hide();
+            try{ sessionStorage.setItem(KEY,'1'); }catch(e){}
+            if(firstTimer){ clearTimeout(firstTimer); firstTimer=null; }
+            if(cycleTimer){ clearInterval(cycleTimer); cycleTimer=null; }
+        }
+        document.getElementById('subPopClose').addEventListener('click', dismiss);
+        pop.addEventListener('click', function(ev){ if(ev.target===pop) dismiss(); });
+        firstTimer=setTimeout(function(){
+            show();
+            cycleTimer=setInterval(function(){ if(!pop.classList.contains('show')) show(); }, 120000);
+        }, 20000);
+    })();
+    </script>
 </body>
 </html>

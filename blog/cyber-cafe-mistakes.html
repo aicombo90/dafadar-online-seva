@@ -5,6 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>২০২৬-২৭ সালে এই ভুলগুলো করলে কাস্টমার চলে যাবে | DAFADAR ONLINE SEVA</title>
     <meta name="description" content="সাইবার ক্যাফে ব্যবসায় কোন ভুলগুলো কাস্টমার তাড়িয়ে দেয়? ২০২৬-২৭ সালের জন্য ৮টি মারাত্মক ভুল ও সমাধান।">
+    <meta name="robots" content="max-image-preview:large">
+    <meta name="keywords" content="সাইবার ক্যাফে ভুল, cyber cafe mistakes, অনলাইন সেবা দোকান টিপস">
+    <meta property="og:image" content="https://aicombo90.github.io/dafadar-online-seva/assets/blog-thumbs/cyber-cafe-mistakes.jpg">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="720">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="২০২৬-২৭ সালে এই ভুলগুলো করলে কাস্টমার চলে যাবে">
+    <meta name="twitter:description" content="সাইবার ক্যাফে ব্যবসায় কোন ভুলগুলো কাস্টমার তাড়িয়ে দেয়? ২০২৬-২৭ সালের জন্য ৮টি মারাত্মক ভুল ও সমাধান।">
+    <meta name="twitter:image" content="https://aicombo90.github.io/dafadar-online-seva/assets/blog-thumbs/cyber-cafe-mistakes.jpg">
     <link rel="canonical" href="https://aicombo90.github.io/dafadar-online-seva/blog/cyber-cafe-mistakes.html">
     <meta property="og:title" content="২০২৬-২৭ সালে এই ভুলগুলো করলে কাস্টমার চলে যাবে">
     <meta property="og:description" content="সাইবার ক্যাফে ব্যবসায় কোন ভুলগুলো কাস্টমার তাড়িয়ে দেয়? ২০২৬-২৭ সালের জন্য ৮টি মারাত্মক ভুল ও সমাধান।">
@@ -46,6 +55,22 @@
         .share-menu { display: none; position: fixed; top: 132px; right: 14px; background: #fff; border-radius: 12px; box-shadow: 0 12px 32px rgba(0,0,0,.2); z-index: 901; overflow: hidden; min-width: 175px; }
         .share-menu button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px 16px; border: none; background: #fff; font-size: 15px; font-weight: 600; color: #1e293b; cursor: pointer; font-family: 'Hind Siliguri', sans-serif; }
         .share-menu button:hover { background: #f1f5f9; }
+    
+        /* Discover + subscribe system */
+        .thumb { width: 100%; height: auto; display: block; }
+        .tags-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+        .tags-row .tag-chip { background: #eef4ff; color: #1d4ed8; font-size: 13px; font-weight: 700; padding: 4px 12px; border-radius: 20px; }
+        .sub-strip { background: #fff7ed; border: 2px solid #f59e0b; border-radius: 12px; padding: 16px; margin: 22px 0; text-align: center; }
+        .sub-strip p { margin: 0 0 12px; font-weight: 600; font-size: 16.5px; }
+        .sub-btn { display: inline-block; background: #ff0000; color: #fff !important; font-weight: 800; font-size: 19px; padding: 13px 34px; border-radius: 30px; text-decoration: none; box-shadow: 0 4px 14px rgba(255,0,0,.35); }
+        .sub-btn:hover, .sub-btn:active { background: #d90000; }
+        .sub-pop-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 1000; align-items: center; justify-content: center; padding: 18px; }
+        .sub-pop-overlay.show { display: flex; }
+        .sub-pop { background: #fff; border-radius: 16px; max-width: 420px; width: 100%; padding: 28px 22px 24px; text-align: center; position: relative; box-shadow: 0 18px 50px rgba(0,0,0,.35); animation: subpop-in .35s ease; font-family: 'Hind Siliguri', sans-serif; }
+        @keyframes subpop-in { from { transform: translateY(26px) scale(.96); opacity: 0; } to { transform: translateY(0) scale(1); opacity: 1; } }
+        .sub-pop p { font-size: 17px; font-weight: 600; margin: 0 0 16px; line-height: 1.7; color: #1e2433; }
+        .sub-pop-close { position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; border-radius: 50%; border: none; background: #f1f5f9; color: #334155; font-size: 17px; font-weight: 700; cursor: pointer; line-height: 1; font-family: inherit; }
+        .sub-pop-close:hover, .sub-pop-close:active { background: #e2e8f0; }
     </style>
     <script type="application/ld+json">
     {
@@ -72,10 +97,20 @@
         <button onclick="shareVia('copy')">📋 লিংক কপি</button>
     </div>
 
+    <div class="sub-pop-overlay" id="subPop" role="dialog" aria-modal="true" aria-label="সাবস্ক্রাইব করুন">
+        <div class="sub-pop">
+            <button class="sub-pop-close" id="subPopClose" aria-label="বন্ধ করুন">✕</button>
+            <p>তোমাদের জন্য অনেক কষ্ট করে সঠিক তথ্য জোগাড় করে পৌঁছে দিচ্ছি — প্লিজ সাবস্ক্রাইব করে নাও 🙏</p>
+            <a class="sub-btn" href="https://www.youtube.com/@dafadaronlineseva?sub_confirmation=1" target="_blank" rel="noopener">🔔 সাবস্ক্রাইব করো</a>
+        </div>
+    </div>
+
+
     <article class="article">
         <span class="tag">সাইবার ক্যাফে</span>
         <h1>২০২৬-২৭ সালে এই ভুলগুলো করলে কাস্টমার চলে যাবে</h1>
         <div class="date">২৩ অক্টোবর ২০২৬ · Dafadar Online Seva</div>
+        <div class="tags-row"><span class="tag-chip">#সাইবার ক্যাফে ভুল</span><span class="tag-chip">#cyber cafe mistakes</span><span class="tag-chip">#অনলাইন সেবা দোকান টিপস</span></div>
         <img src="../assets/blog-thumbs/cyber-cafe-mistakes.jpg" alt="সাইবার ক্যাফেতে ভুল এড়ানোর টিপস" class="thumb">
         <p>অনেক দোকানদার বলেন — "আগে ভিড় হতো, এখন কাস্টমার আসে না।" কারণ খুঁজলে দেখা যায় <strong>ছোট ছোট ভুল</strong> — যেগুলো একটা একটা করে কাস্টমার তাড়িয়ে দেয়। ২০২৬-২৭ সালে প্রতিযোগিতা আরও বাড়ছে, আর প্রায় সবার হাতে স্মার্টফোন — সাধারণ কাজ মানুষ নিজেই করে নেয়। দোকানে আসে <strong>জটিল ও জরুরি কাজে</strong>, সেখানে ভুলের কোনো ক্ষমা নেই। নিচে ৮টি মারাত্মক ভুল, প্রতিটার <strong>ক্ষতি ও সমাধান</strong> সহ।</p>
 
@@ -99,6 +134,10 @@
         <p>ফর্মের সিজনে ১৫ জন দাঁড়িয়ে, কে আগে কে পরে — <strong>ঝগড়া লাগবেই</strong>। ঝগড়া দেখে নতুন কাস্টমার দোকানে ঢুকবে না, আর যারা ছিল তারাও বিরক্ত হয়ে চলে যাবে।</p>
         <p><strong>সমাধান:</strong> ছোট টোকেন বা খাতায় নাম লেখার সিস্টেম রাখুন — খরচ প্রায় শূন্য। সিজনে ভিড় বেশি হলে একজন সহকারী রাখুন শুধু সিরিয়াল সামলানোর জন্য।</p>
 
+        <div class="sub-strip">
+            <p>তোমাদের জন্য অনেক কষ্ট করে সাইবার ক্যাফে-এর সঠিক তথ্য জোগাড় করে পৌঁছে দিচ্ছি — এমন আপডেট সবার আগে পেতে প্লিজ এই বাটনে ক্লিক করে সাবস্ক্রাইব করে নাও 🙏</p>
+            <a class="sub-btn" href="https://www.youtube.com/@dafadaronlineseva?sub_confirmation=1" target="_blank" rel="noopener">🔔 সাবস্ক্রাইব করো</a>
+        </div>
         <h2>❌ ভুল ৬: সরকারি স্কিমের আপডেট না জানা</h2>
         <p>কাস্টমার জিজ্ঞেস করল "কৃষকবন্ধুর টাকা কবে ঢুকবে?" — আপনি জানেন না। <strong>তথ্য না জানা দোকানদারকে কেউ ভরসা করে না।</strong> গ্রামের কাস্টমার দোকানে আসে তথ্যের জন্য; তথ্য না পেলে সে পাশের দোকানে যাবে, আর সেখানেই থেকে যাবে।</p>
         <p><strong>সমাধান:</strong> রোজ মাত্র ১০ মিনিট খবর দেখুন। আমাদের ওয়েবসাইটের ব্লগ ও WhatsApp গ্রুপে সরকারি প্রকল্পের তাজা আপডেট পাবেন — সকালে একবার দেখে নিলেই সারাদিন কাস্টমারের প্রশ্নের উত্তর দিতে পারবেন।</p>
@@ -140,6 +179,10 @@
         </div>
 
 
+        <div class="sub-strip">
+            <p>ভিডিওতে সহজ করে বুঝিয়ে দিই প্রতিটা আপডেট — চ্যানেলটা সাবস্ক্রাইব করে রাখো, পরের আপডেট মিস হবে না 🙏</p>
+            <a class="sub-btn" href="https://www.youtube.com/@dafadaronlineseva?sub_confirmation=1" target="_blank" rel="noopener">🔔 সাবস্ক্রাইব করো</a>
+        </div>
         <div class="like-row">
             <button class="like-btn" data-like-id="cyber-cafe-mistakes" aria-label="Love this article">❤️ <span class="like-count">0</span></button>
             <span class="view-pill" data-view-id="cyber-cafe-mistakes">👁️ <span class="view-count">0</span></span>
@@ -157,6 +200,30 @@
     <script>
     function shareArticle(){var d={title:document.title,text:((document.querySelector('h1')||{innerText:document.title}).innerText),url:location.href};if(navigator.share){navigator.share(d).catch(function(){})}else{var m=document.getElementById('shareMenu');m.style.display=m.style.display==='block'?'none':'block'}}
     function shareVia(w){var u=encodeURIComponent(location.href);var t=encodeURIComponent(((document.querySelector('h1')||{innerText:''}).innerText)+' | DAFADAR ONLINE SEVA');if(w==='whatsapp'){window.open('https://wa.me/?text='+t+'%20'+u,'_blank')}else if(w==='facebook'){window.open('https://www.facebook.com/sharer/sharer.php?u='+u,'_blank')}else if(w==='copy'){navigator.clipboard.writeText(location.href).then(function(){alert('লিংক কপি হয়েছে!')})}document.getElementById('shareMenu').style.display='none'}
+    </script>
+
+    <script>
+    (function(){
+        var KEY='subPopClosed';
+        try{ if(sessionStorage.getItem(KEY)) return; }catch(e){}
+        var pop=document.getElementById('subPop');
+        if(!pop) return;
+        var firstTimer=null, cycleTimer=null;
+        function show(){ pop.classList.add('show'); }
+        function hide(){ pop.classList.remove('show'); }
+        function dismiss(){
+            hide();
+            try{ sessionStorage.setItem(KEY,'1'); }catch(e){}
+            if(firstTimer){ clearTimeout(firstTimer); firstTimer=null; }
+            if(cycleTimer){ clearInterval(cycleTimer); cycleTimer=null; }
+        }
+        document.getElementById('subPopClose').addEventListener('click', dismiss);
+        pop.addEventListener('click', function(ev){ if(ev.target===pop) dismiss(); });
+        firstTimer=setTimeout(function(){
+            show();
+            cycleTimer=setInterval(function(){ if(!pop.classList.contains('show')) show(); }, 120000);
+        }, 20000);
+    })();
     </script>
 </body>
 </html>

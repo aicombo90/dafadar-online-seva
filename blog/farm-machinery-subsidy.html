@@ -5,6 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ফার্ম যন্ত্রপাতি ভর্তুকি ২০২৬-২৭: ৪ নভেম্বর ডেডলাইন! | DAFADAR ONLINE SEVA</title>
     <meta name="description" content="পশ্চিমবঙ্গে কৃষি যন্ত্রপাতিতে ৫০% পর্যন্ত ভর্তুকি। অনলাইন আবেদন ৪ নভেম্বর ২০২৬ পর্যন্ত। যোগ্যতা, কাগজপত্র ও আবেদন পদ্ধতি জানুন।">
+    <meta name="robots" content="max-image-preview:large">
+    <meta name="keywords" content="ফার্ম যন্ত্রপাতি ভর্তুকি, farm machinery subsidy, কৃষি যন্ত্র ভর্তুকি পশ্চিমবঙ্গ">
+    <meta property="og:image" content="https://aicombo90.github.io/dafadar-online-seva/assets/blog-thumbs/farm-machinery-subsidy.jpg">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="720">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="ফার্ম যন্ত্রপাতি ভর্তুকি ২০২৬-২৭: ৪ নভেম্বর ডেডলাইন!">
+    <meta name="twitter:description" content="পশ্চিমবঙ্গে কৃষি যন্ত্রপাতিতে ৫০% পর্যন্ত ভর্তুকি। অনলাইন আবেদন ৪ নভেম্বর ২০২৬ পর্যন্ত। যোগ্যতা, কাগজপত্র ও আবেদন পদ্ধতি জানুন।">
+    <meta name="twitter:image" content="https://aicombo90.github.io/dafadar-online-seva/assets/blog-thumbs/farm-machinery-subsidy.jpg">
     <link rel="canonical" href="https://aicombo90.github.io/dafadar-online-seva/blog/farm-machinery-subsidy.html">
     <meta property="og:title" content="ফার্ম যন্ত্রপাতি ভর্তুকি ২০২৬-২৭: ৪ নভেম্বর ডেডলাইন!">
     <meta property="og:description" content="ট্রাক্টর, পাম্প, যন্ত্রপাতিতে ৫০% পর্যন্ত ভর্তুকি। আবেদনের শেষ তারিখ ৪ নভেম্বর ২০২৬।">
@@ -46,6 +55,22 @@
         @keyframes likepop { 0% { transform: scale(1); } 40% { transform: scale(1.25) rotate(-6deg); } 100% { transform: scale(1); } }
         .like-hint { font-size: 13px; color: #8a93a8; }
         .view-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: #5b6478; }
+    
+        /* Discover + subscribe system */
+        .thumb { width: 100%; height: auto; display: block; }
+        .tags-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+        .tags-row .tag-chip { background: #eef4ff; color: #1d4ed8; font-size: 13px; font-weight: 700; padding: 4px 12px; border-radius: 20px; }
+        .sub-strip { background: #fff7ed; border: 2px solid #f59e0b; border-radius: 12px; padding: 16px; margin: 22px 0; text-align: center; }
+        .sub-strip p { margin: 0 0 12px; font-weight: 600; font-size: 16.5px; }
+        .sub-btn { display: inline-block; background: #ff0000; color: #fff !important; font-weight: 800; font-size: 19px; padding: 13px 34px; border-radius: 30px; text-decoration: none; box-shadow: 0 4px 14px rgba(255,0,0,.35); }
+        .sub-btn:hover, .sub-btn:active { background: #d90000; }
+        .sub-pop-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 1000; align-items: center; justify-content: center; padding: 18px; }
+        .sub-pop-overlay.show { display: flex; }
+        .sub-pop { background: #fff; border-radius: 16px; max-width: 420px; width: 100%; padding: 28px 22px 24px; text-align: center; position: relative; box-shadow: 0 18px 50px rgba(0,0,0,.35); animation: subpop-in .35s ease; font-family: 'Hind Siliguri', sans-serif; }
+        @keyframes subpop-in { from { transform: translateY(26px) scale(.96); opacity: 0; } to { transform: translateY(0) scale(1); opacity: 1; } }
+        .sub-pop p { font-size: 17px; font-weight: 600; margin: 0 0 16px; line-height: 1.7; color: #1e2433; }
+        .sub-pop-close { position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; border-radius: 50%; border: none; background: #f1f5f9; color: #334155; font-size: 17px; font-weight: 700; cursor: pointer; line-height: 1; font-family: inherit; }
+        .sub-pop-close:hover, .sub-pop-close:active { background: #e2e8f0; }
     </style>
     <script type="application/ld+json">
     {
@@ -73,10 +98,20 @@
         <button onclick="shareVia('copy')">📋 লিংক কপি</button>
     </div>
 
+    <div class="sub-pop-overlay" id="subPop" role="dialog" aria-modal="true" aria-label="সাবস্ক্রাইব করুন">
+        <div class="sub-pop">
+            <button class="sub-pop-close" id="subPopClose" aria-label="বন্ধ করুন">✕</button>
+            <p>তোমাদের জন্য অনেক কষ্ট করে সঠিক তথ্য জোগাড় করে পৌঁছে দিচ্ছি — প্লিজ সাবস্ক্রাইব করে নাও 🙏</p>
+            <a class="sub-btn" href="https://www.youtube.com/@dafadaronlineseva?sub_confirmation=1" target="_blank" rel="noopener">🔔 সাবস্ক্রাইব করো</a>
+        </div>
+    </div>
+
+
     <article class="article">
         <span class="tag">সরকারি ভর্তুকি</span>
         <h1>ফার্ম যন্ত্রপাতি ভর্তুকি ২০২৬-২৭: ৪ নভেম্বর ডেডলাইন!</h1>
         <div class="date">২৩ অক্টোবর ২০২৬ · Dafadar Online Seva</div>
+        <div class="tags-row"><span class="tag-chip">#ফার্ম যন্ত্রপাতি ভর্তুকি</span><span class="tag-chip">#farm machinery subsidy</span><span class="tag-chip">#কৃষি যন্ত্র ভর্তুকি পশ্চিমবঙ্গ</span></div>
         <img src="../assets/blog-thumbs/farm-machinery-subsidy.jpg" alt="ট্রাক্টর ও কৃষি যন্ত্রপাতিতে সরকারি ভর্তুকি" class="thumb">
 
         <p>চাষিদের জন্য বড় সুযোগ! পশ্চিমবঙ্গ সরকার <strong>২০২৬-২৭ অর্থবছরে কৃষি যন্ত্রপাতিতে ভর্তুকি</strong> দিচ্ছে — মোট বরাদ্দ <strong>₹৪০৭ কোটি</strong>, উপকৃত হবেন প্রায় <strong>৬৭,৫৮৫ জন চাষি</strong>। ট্রাক্টর, পাওয়ার টিলার, পাম্প সেট, স্প্রেয়ার — নানা যন্ত্রে ৫০% পর্যন্ত ছাড়!</p>
@@ -125,6 +160,10 @@
 
         <p>প্রতিটা কাগজেরই কারণ আছে: <strong>ভোটার কার্ড</strong> পরিচয় ও ঠিকানার প্রমাণ, <strong>আধার</strong> DBT-র জন্য বাধ্যতামূলক, <strong>DBT-লিংক পাসবই</strong> ছাড়া ভর্তুকির টাকা ব্যাংকে ঢুকবে না, <strong>রেজিস্ট্রেশন নম্বর</strong> দিয়ে যাচাই হবে আপনি সত্যিই সুবিধাভোগী কিনা, আর <strong>পর্চা</strong> প্রমাণ করবে জমিটা আপনার। একটা কাগজও মিসিং থাকলে আবেদন আটকে যেতে পারে — তাই আগেই সব গুছিয়ে রাখুন।</p>
 
+        <div class="sub-strip">
+            <p>তোমাদের জন্য অনেক কষ্ট করে সরকারি ভর্তুকি-এর সঠিক তথ্য জোগাড় করে পৌঁছে দিচ্ছি — এমন আপডেট সবার আগে পেতে প্লিজ এই বাটনে ক্লিক করে সাবস্ক্রাইব করে নাও 🙏</p>
+            <a class="sub-btn" href="https://www.youtube.com/@dafadaronlineseva?sub_confirmation=1" target="_blank" rel="noopener">🔔 সাবস্ক্রাইব করো</a>
+        </div>
         <h2>🖥️ আবেদন পদ্ধতি</h2>
         <ul>
             <li>পোর্টালে গিয়ে অনলাইনে ফর্ম পূরণ করুন (<strong>৪ নভেম্বরের মধ্যে</strong>)</li>
@@ -170,6 +209,10 @@
             <p style="margin:0">📺 <strong>ভিডিওতে দেখতে চান?</strong> আমাদের YouTube চ্যানেল সাবস্ক্রাইব করুন: <a href="https://www.youtube.com/@DafadarOnlineSeva" target="_blank" rel="noopener">@DafadarOnlineSeva</a></p>
         </div>
 
+        <div class="sub-strip">
+            <p>ভিডিওতে সহজ করে বুঝিয়ে দিই প্রতিটা আপডেট — চ্যানেলটা সাবস্ক্রাইব করে রাখো, পরের আপডেট মিস হবে না 🙏</p>
+            <a class="sub-btn" href="https://www.youtube.com/@dafadaronlineseva?sub_confirmation=1" target="_blank" rel="noopener">🔔 সাবস্ক্রাইব করো</a>
+        </div>
         <div class="like-row">
             <button class="like-btn" data-like-id="farm-machinery-subsidy" aria-label="Love this article">❤️ <span class="like-count">0</span></button>
             <span class="view-pill" data-view-id="farm-machinery-subsidy">👁️ <span class="view-count">0</span></span>
@@ -187,5 +230,29 @@
     function shareVia(w){const u=encodeURIComponent(location.href);const t=encodeURIComponent(((document.querySelector('h1')||{innerText:''}).innerText)+' | DAFADAR ONLINE SEVA');if(w==='whatsapp')open('https://wa.me/?text='+t+'%20'+u,'_blank');else if(w==='facebook')open('https://www.facebook.com/sharer/sharer.php?u='+u,'_blank');else if(w==='copy'){navigator.clipboard.writeText(location.href).then(()=>alert('লিংক কপি হয়েছে!'))}document.getElementById('shareMenu').style.display='none'}
     </script>
     <script type="module" src="../assets/site-likes.js"></script>
+
+    <script>
+    (function(){
+        var KEY='subPopClosed';
+        try{ if(sessionStorage.getItem(KEY)) return; }catch(e){}
+        var pop=document.getElementById('subPop');
+        if(!pop) return;
+        var firstTimer=null, cycleTimer=null;
+        function show(){ pop.classList.add('show'); }
+        function hide(){ pop.classList.remove('show'); }
+        function dismiss(){
+            hide();
+            try{ sessionStorage.setItem(KEY,'1'); }catch(e){}
+            if(firstTimer){ clearTimeout(firstTimer); firstTimer=null; }
+            if(cycleTimer){ clearInterval(cycleTimer); cycleTimer=null; }
+        }
+        document.getElementById('subPopClose').addEventListener('click', dismiss);
+        pop.addEventListener('click', function(ev){ if(ev.target===pop) dismiss(); });
+        firstTimer=setTimeout(function(){
+            show();
+            cycleTimer=setInterval(function(){ if(!pop.classList.contains('show')) show(); }, 120000);
+        }, 20000);
+    })();
+    </script>
 </body>
 </html>

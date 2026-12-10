@@ -5,6 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ভগিনী নিবেদিতা প্রকল্প: মেয়েরা পাবে ৫০,০০০ টাকা! | DAFADAR ONLINE SEVA</title>
     <meta name="description" content="ভগিনী নিবেদিতা প্রকল্পে অবিবাহিত মেয়েদের উচ্চশিক্ষায় ৩ বছরে ৫০,০০০ টাকা। কারা পাবে, কবে চালু, আবেদন কবে — সম্পূর্ণ তথ্য বাংলায়।">
+    <meta name="robots" content="max-image-preview:large">
+    <meta name="keywords" content="ভগিনী নিবেদিতা প্রকল্প, bhagini nivedita scheme, মেয়েদের ৫০০০০ টাকা, পশ্চিমবঙ্গ নতুন প্রকল্প">
+    <meta property="og:image" content="https://aicombo90.github.io/dafadar-online-seva/assets/blog-thumbs/bhagini-nivedita.jpg">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="720">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="ভগিনী নিবেদিতা প্রকল্প: মেয়েরা পাবে ৫০,০০০ টাকা!">
+    <meta name="twitter:description" content="ভগিনী নিবেদিতা প্রকল্পে অবিবাহিত মেয়েদের উচ্চশিক্ষায় ৩ বছরে ৫০,০০০ টাকা। কারা পাবে, কবে চালু, আবেদন কবে — সম্পূর্ণ তথ্য বাংলায়।">
+    <meta name="twitter:image" content="https://aicombo90.github.io/dafadar-online-seva/assets/blog-thumbs/bhagini-nivedita.jpg">
     <link rel="canonical" href="https://aicombo90.github.io/dafadar-online-seva/blog/bhagini-nivedita.html">
     <meta property="og:title" content="ভগিনী নিবেদিতা প্রকল্প: মেয়েরা পাবে ৫০,০০০ টাকা!">
     <meta property="og:description" content="কারা পাবে, কত টাকা, কবে থেকে চালু — নতুন প্রকল্পের সম্পূর্ণ তথ্য।">
@@ -47,6 +56,22 @@
         .share-menu { display: none; position: fixed; top: 132px; right: 14px; background: #fff; border-radius: 12px; box-shadow: 0 12px 32px rgba(0,0,0,.2); z-index: 901; overflow: hidden; min-width: 175px; }
         .share-menu button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px 16px; border: none; background: #fff; font-size: 15px; font-weight: 600; color: #1e293b; cursor: pointer; font-family: 'Hind Siliguri', sans-serif; }
         .share-menu button:hover { background: #f1f5f9; }
+    
+        /* Discover + subscribe system */
+        .thumb { width: 100%; height: auto; display: block; }
+        .tags-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+        .tags-row .tag-chip { background: #eef4ff; color: #1d4ed8; font-size: 13px; font-weight: 700; padding: 4px 12px; border-radius: 20px; }
+        .sub-strip { background: #fff7ed; border: 2px solid #f59e0b; border-radius: 12px; padding: 16px; margin: 22px 0; text-align: center; }
+        .sub-strip p { margin: 0 0 12px; font-weight: 600; font-size: 16.5px; }
+        .sub-btn { display: inline-block; background: #ff0000; color: #fff !important; font-weight: 800; font-size: 19px; padding: 13px 34px; border-radius: 30px; text-decoration: none; box-shadow: 0 4px 14px rgba(255,0,0,.35); }
+        .sub-btn:hover, .sub-btn:active { background: #d90000; }
+        .sub-pop-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 1000; align-items: center; justify-content: center; padding: 18px; }
+        .sub-pop-overlay.show { display: flex; }
+        .sub-pop { background: #fff; border-radius: 16px; max-width: 420px; width: 100%; padding: 28px 22px 24px; text-align: center; position: relative; box-shadow: 0 18px 50px rgba(0,0,0,.35); animation: subpop-in .35s ease; font-family: 'Hind Siliguri', sans-serif; }
+        @keyframes subpop-in { from { transform: translateY(26px) scale(.96); opacity: 0; } to { transform: translateY(0) scale(1); opacity: 1; } }
+        .sub-pop p { font-size: 17px; font-weight: 600; margin: 0 0 16px; line-height: 1.7; color: #1e2433; }
+        .sub-pop-close { position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; border-radius: 50%; border: none; background: #f1f5f9; color: #334155; font-size: 17px; font-weight: 700; cursor: pointer; line-height: 1; font-family: inherit; }
+        .sub-pop-close:hover, .sub-pop-close:active { background: #e2e8f0; }
     </style>
     <script type="application/ld+json">
     {
@@ -74,10 +99,20 @@
         <button onclick="shareVia('copy')">📋 লিংক কপি</button>
     </div>
 
+    <div class="sub-pop-overlay" id="subPop" role="dialog" aria-modal="true" aria-label="সাবস্ক্রাইব করুন">
+        <div class="sub-pop">
+            <button class="sub-pop-close" id="subPopClose" aria-label="বন্ধ করুন">✕</button>
+            <p>তোমাদের জন্য অনেক কষ্ট করে সঠিক তথ্য জোগাড় করে পৌঁছে দিচ্ছি — প্লিজ সাবস্ক্রাইব করে নাও 🙏</p>
+            <a class="sub-btn" href="https://www.youtube.com/@dafadaronlineseva?sub_confirmation=1" target="_blank" rel="noopener">🔔 সাবস্ক্রাইব করো</a>
+        </div>
+    </div>
+
+
     <article class="article">
         <span class="tag">নতুন প্রকল্প</span>
         <h1>ভগিনী নিবেদিতা প্রকল্প: মেয়েরা পাবে ৫০,০০০ টাকা!</h1>
         <div class="date">২৩ অক্টোবর ২০২৬ · Dafadar Online Seva</div>
+        <div class="tags-row"><span class="tag-chip">#ভগিনী নিবেদিতা প্রকল্প</span><span class="tag-chip">#bhagini nivedita scheme</span><span class="tag-chip">#মেয়েদের ৫০০০০ টাকা</span><span class="tag-chip">#পশ্চিমবঙ্গ নতুন প্রকল্প</span></div>
         <img src="../assets/blog-thumbs/bhagini-nivedita.jpg" alt="আর্টিকেল ছবি" class="thumb">
 
         <p>পশ্চিমবঙ্গ সরকারের নতুন <strong>ভগিনী নিবেদিতা প্রকল্প</strong> ঘোষণা হয়েছে! মেয়েদের উচ্চশিক্ষায় সাহায্যের জন্য এই প্রকল্পে মোট <strong>৫০,০০০ টাকা</strong> দেওয়া হবে।</p>
@@ -110,6 +145,10 @@
         </ul>
         <p>ঘোষণা আর চালুর মাঝে প্রায় তিন মাস সময় রাখার কারণ হলো প্রস্তুতি — আবেদনের নিয়ম তৈরি, বাজেট বরাদ্দ, আবেদন নেওয়ার ব্যবস্থা (অনলাইন পোর্টাল বা অফলাইন ফর্ম) ঠিক করা। একটা নতুন প্রকল্প সারা রাজ্যে একসাথে চালু করতে এই প্রস্তুতি দরকার। তাই তাড়াহুড়ো না করে সরকারি ঘোষণার জন্য অপেক্ষা করুন।</p>
 
+        <div class="sub-strip">
+            <p>তোমাদের জন্য অনেক কষ্ট করে নতুন প্রকল্প-এর সঠিক তথ্য জোগাড় করে পৌঁছে দিচ্ছি — এমন আপডেট সবার আগে পেতে প্লিজ এই বাটনে ক্লিক করে সাবস্ক্রাইব করে নাও 🙏</p>
+            <a class="sub-btn" href="https://www.youtube.com/@dafadaronlineseva?sub_confirmation=1" target="_blank" rel="noopener">🔔 সাবস্ক্রাইব করো</a>
+        </div>
         <h2>📝 আবেদন নিয়ে এখন কী করবেন?</h2>
         <p>আবেদন প্রক্রিয়া এখনো ঘোষণা হয়নি, তাই এখনই কোথাও ফর্ম ফিলাপ করতে যাবেন না। তবে প্রস্তুতি হিসেবে এই কাজগুলো করে রাখুন:</p>
         <ul>
@@ -153,6 +192,10 @@
             <a href="https://www.youtube.com/@DafadarOnlineSeva" style="color:#057a55; font-weight:700;">@DafadarOnlineSeva</a></p>
         </div>
 
+        <div class="sub-strip">
+            <p>ভিডিওতে সহজ করে বুঝিয়ে দিই প্রতিটা আপডেট — চ্যানেলটা সাবস্ক্রাইব করে রাখো, পরের আপডেট মিস হবে না 🙏</p>
+            <a class="sub-btn" href="https://www.youtube.com/@dafadaronlineseva?sub_confirmation=1" target="_blank" rel="noopener">🔔 সাবস্ক্রাইব করো</a>
+        </div>
         <div class="like-row">
             <button class="like-btn" data-like-id="bhagini-nivedita" aria-label="Love this article">❤️ <span class="like-count">0</span></button>
             <span class="view-pill" data-view-id="bhagini-nivedita">👁️ <span class="view-count">0</span></span>
@@ -170,6 +213,30 @@
     <script>
     function shareArticle(){var t=document.title;var h=document.querySelector('h1');var d={title:t,text:h?h.innerText:t,url:location.href};if(navigator.share){navigator.share(d).catch(function(){})}else{var m=document.getElementById('shareMenu');m.style.display=m.style.display==='block'?'none':'block'}}
     function shareVia(w){var u=encodeURIComponent(location.href);var h=document.querySelector('h1');var t=encodeURIComponent((h?h.innerText:'')+' | DAFADAR ONLINE SEVA');if(w==='whatsapp'){window.open('https://wa.me/?text='+t+'%20'+u,'_blank')}else if(w==='facebook'){window.open('https://www.facebook.com/sharer/sharer.php?u='+u,'_blank')}else if(w==='copy'){if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(function(){alert('লিংক কপি হয়েছে!')})}else{alert(location.href)}}document.getElementById('shareMenu').style.display='none'}
+    </script>
+
+    <script>
+    (function(){
+        var KEY='subPopClosed';
+        try{ if(sessionStorage.getItem(KEY)) return; }catch(e){}
+        var pop=document.getElementById('subPop');
+        if(!pop) return;
+        var firstTimer=null, cycleTimer=null;
+        function show(){ pop.classList.add('show'); }
+        function hide(){ pop.classList.remove('show'); }
+        function dismiss(){
+            hide();
+            try{ sessionStorage.setItem(KEY,'1'); }catch(e){}
+            if(firstTimer){ clearTimeout(firstTimer); firstTimer=null; }
+            if(cycleTimer){ clearInterval(cycleTimer); cycleTimer=null; }
+        }
+        document.getElementById('subPopClose').addEventListener('click', dismiss);
+        pop.addEventListener('click', function(ev){ if(ev.target===pop) dismiss(); });
+        firstTimer=setTimeout(function(){
+            show();
+            cycleTimer=setInterval(function(){ if(!pop.classList.contains('show')) show(); }, 120000);
+        }, 20000);
+    })();
     </script>
 </body>
 </html>
