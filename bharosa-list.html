@@ -48,8 +48,13 @@
         .sub-strip p { margin: 0 0 10px; font-weight: 600; font-size: 16px; }
         .sub-btn { display: inline-block; background: #ff0000; color: #fff; font-weight: 800; font-size: 19px; padding: 13px 34px; border-radius: 30px; text-decoration: none; box-shadow: 0 4px 14px rgba(255,0,0,.35); }
         .sub-btn:hover, .sub-btn:active { background: #d90000; }
-        .sub-float { position: fixed; right: 14px; bottom: 14px; z-index: 950; background: #ff0000; color: #fff; font-weight: 800; font-size: 15.5px; padding: 11px 20px; border-radius: 999px; text-decoration: none; box-shadow: 0 6px 18px rgba(0,0,0,.35); font-family: inherit; }
-        .sub-float:hover, .sub-float:active { background: #d90000; }
+        .sub-pop-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 1000; align-items: center; justify-content: center; padding: 18px; }
+        .sub-pop-overlay.show { display: flex; }
+        .sub-pop { background: #fff; border-radius: 16px; max-width: 420px; width: 100%; padding: 28px 22px 24px; text-align: center; position: relative; box-shadow: 0 18px 50px rgba(0,0,0,.35); animation: subpop-in .35s ease; }
+        @keyframes subpop-in { from { transform: translateY(26px) scale(.96); opacity: 0; } to { transform: translateY(0) scale(1); opacity: 1; } }
+        .sub-pop p { font-size: 17px; font-weight: 600; margin: 0 0 16px; line-height: 1.7; }
+        .sub-pop-close { position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; border-radius: 50%; border: none; background: #f1f5f9; color: #334155; font-size: 17px; font-weight: 700; cursor: pointer; line-height: 1; font-family: inherit; }
+        .sub-pop-close:hover, .sub-pop-close:active { background: #e2e8f0; }
         @keyframes tickscroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
         .search-box { margin: 20px 0 6px; }
         .search-box input { width: 100%; padding: 14px 16px; font-size: 17px; font-family: inherit; border: 2px solid #1fc64c; border-radius: 10px; outline: none; background: #fcfdfc; }
@@ -80,7 +85,13 @@
         <button onclick="shareVia('copy')">📋 লিংক কপি</button>
     </div>
 
-    <a class="sub-float" href="https://www.youtube.com/@dafadaronlineseva?sub_confirmation=1" target="_blank" rel="noopener" aria-label="YouTube-এ সাবস্ক্রাইব করুন">🔔 সাবস্ক্রাইব করো</a>
+    <div class="sub-pop-overlay" id="subPop" role="dialog" aria-modal="true" aria-label="সাবস্ক্রাইব করুন">
+        <div class="sub-pop">
+            <button class="sub-pop-close" id="subPopClose" aria-label="বন্ধ করুন">✕</button>
+            <p>তোমাদের জন্য অনেক কষ্ট করে লিস্টগুলো জোগাড় করে পৌঁছে দিচ্ছি — প্লিজ সাবস্ক্রাইব করে নাও 🙏</p>
+            <a class="sub-btn" href="https://www.youtube.com/@dafadaronlineseva?sub_confirmation=1" target="_blank" rel="noopener">🔔 সাবস্ক্রাইব করো</a>
+        </div>
+    </div>
 
     <article class="article">
         <span class="tag">সরকারি প্রকল্প · যুবশক্তি (ভরসা)</span>
@@ -327,6 +338,30 @@
     });
     function shareArticle(){var t=document.title;var h=document.querySelector('h1');var d={title:t,text:h?h.innerText:t,url:location.href};if(navigator.share){navigator.share(d).catch(function(){})}else{var m=document.getElementById('shareMenu');m.style.display=m.style.display==='block'?'none':'block'}}
     function shareVia(w){var u=encodeURIComponent(location.href);var h=document.querySelector('h1');var t=encodeURIComponent((h?h.innerText:'')+' | DAFADAR ONLINE SEVA');if(w==='whatsapp'){window.open('https://wa.me/?text='+t+'%20'+u,'_blank')}else if(w==='facebook'){window.open('https://www.facebook.com/sharer/sharer.php?u='+u,'_blank')}else if(w==='copy'){if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(function(){alert('লিংক কপি হয়েছে!')})}else{alert(location.href)}}document.getElementById('shareMenu').style.display='none'}
+    </script>
+
+    <script>
+    (function(){
+        var KEY='subPopClosed';
+        try{ if(sessionStorage.getItem(KEY)) return; }catch(e){}
+        var pop=document.getElementById('subPop');
+        if(!pop) return;
+        var firstTimer=null, cycleTimer=null;
+        function show(){ pop.classList.add('show'); }
+        function hide(){ pop.classList.remove('show'); }
+        function dismiss(){
+            hide();
+            try{ sessionStorage.setItem(KEY,'1'); }catch(e){}
+            if(firstTimer){ clearTimeout(firstTimer); firstTimer=null; }
+            if(cycleTimer){ clearInterval(cycleTimer); cycleTimer=null; }
+        }
+        document.getElementById('subPopClose').addEventListener('click', dismiss);
+        pop.addEventListener('click', function(ev){ if(ev.target===pop) dismiss(); });
+        firstTimer=setTimeout(function(){
+            show();
+            cycleTimer=setInterval(function(){ if(!pop.classList.contains('show')) show(); }, 120000);
+        }, 15000);
+    })();
     </script>
 
 </body>
