@@ -1,0 +1,26 @@
+{
+  "name": "Bharsha",
+  "short_name": "Bharsha",
+  "description": "Bharsha \u2014 Officer Verification",
+  "lang": "en",
+  "display": "standalone",
+  "orientation": "portrait",
+  "scope": "./",
+  "start_url": "./bharosa-app.html",
+  "theme_color": "#f06400",
+  "background_color": "#fdf3e3",
+  "icons": [
+    {
+      "src": "bharosa-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "bharosa-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
