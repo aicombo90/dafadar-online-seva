@@ -361,39 +361,21 @@ function statusData(district,mobile){
 
 function renderResult(district,mobile){
   var d=statusData(district,mobile);
-  var statusPill=d.approved
-    ? '<span class="pill pill-approved">Approved</span>'
-    : '<span class="pill pill-pending">Pending</span>';
-  var steps=[
-    {t:'Application Submitted',s:'Received from previous Yuva Sathi application',state:'done'},
-    {t:'Verification at Panchayat / BDO Office',s:d.approved?'Completed':'Under process',state:d.approved?'done':'now'},
-    {t:'Final Beneficiary List',s:d.approved?'Name included':'Awaited',state:d.approved?'done':''},
-    {t:'Payment to Bank Account (DBT)',s:'First payment expected from February 2027 as per reports',state:''}
-  ];
-  var tl=steps.map(function(x){
-    var mark=x.state==='done'?'✓':(x.state==='now'?'…':'•');
-    return '<li class="'+x.state+'"><span class="dot">'+mark+'</span>'+x.t+'<small>'+x.s+'</small></li>';
-  }).join('');
   document.getElementById('resultBody').innerHTML=
     '<div class="status-banner'+(d.approved?' approved':'')+'">'+
-      '<div class="status-ico">'+(d.approved?'✓':'⏳')+'</div>'+
+      '<div class="status-ico">'+(d.approved?'\u2713':'\u23F3')+'</div>'+
       '<div><b>'+(d.approved?'Application Approved':'Application Status: Pending')+'</b>'+
       '<span>'+(d.approved
         ? 'Verification completed. Your name is included for the final beneficiary list.'
-        : 'Verification is under process. Please check again after some days.')+'</span>'+
-      '<span style="margin-top:5px"><b style="display:inline;font-size:14px">Application ID:</b> '+d.appId+' &nbsp;|&nbsp; <b style="display:inline;font-size:14px">District:</b> '+d.district+' &nbsp;|&nbsp; <b style="display:inline;font-size:14px">Monthly Allowance:</b> '+d.allowance+'</span></div>'+
+        : 'Verification is under process. Please check again after some days.')+'</span></div>'+
     '</div>'+
     '<table class="details">'+
-      '<tr><th>Applicant Name</th><td>'+d.name+'</td><th>Father / Guardian Name</th><td>'+d.father+'</td></tr>'+
-      '<tr><th>Date of Birth</th><td>'+d.dob+'</td><th>Gender</th><td>'+d.gender+'</td></tr>'+
-      '<tr><th>District</th><td>'+d.district+'</td><th>Block / Municipality</th><td>'+d.block+'</td></tr>'+
-      '<tr><th>Application ID</th><td>'+d.appId+'</td><th>Registered Mobile Number</th><td>'+d.mobile+'</td></tr>'+
-      '<tr><th>Aadhaar Number</th><td>'+d.aadhaar+'</td><th>Educational Qualification</th><td>'+d.education+'</td></tr>'+
-      '<tr><th>Scheme</th><td>Bharsha</td><th>Application Status</th><td>'+statusPill+'</td></tr>'+
-      '<tr><th>Monthly Allowance</th><td>'+d.allowance+'</td><th>Payment Mode</th><td>Aadhaar-seeded Bank Account (DBT)</td></tr>'+
-      '<tr><th>Bank Name</th><td>'+d.bank+'</td><th>Bank Account Number</th><td>'+d.account+'</td></tr>'+
-    '</table>'+
-    '<ul class="timeline">'+tl+'</ul>';
+      '<tr><th>Unique ID</th><td>'+d.appId+'</td></tr>'+
+      '<tr><th>Candidate Name</th><td>'+d.name+'</td></tr>'+
+      '<tr><th>Current Status</th><td>'+(d.approved
+        ? '<span class="pill pill-approved">Approved</span>'
+        : '<span class="pill pill-pending">Pending</span>')+'</td></tr>'+
+    '</table>';
   var today=new Date().toLocaleDateString('en-GB');
   document.getElementById('printSlip').innerHTML=
     '<div class="slip-head"><div><h2>Bharsha</h2><div class="slip-sub">Application Status</div></div>'+
@@ -405,7 +387,7 @@ function renderResult(district,mobile){
     '<tr><th>Registered Mobile Number</th><td>'+d.mobile+'</td></tr>'+
     '<tr><th>Monthly Allowance</th><td>'+d.allowance+'</td></tr>'+
     '</table>'+
-    '<div class="slip-foot"><span>Bharsha — Application Status</span><span>Date: '+today+'</span></div>';
+    '<div class="slip-foot"><span>Bharsha \u2014 Application Status</span><span>Date: '+today+'</span></div>';
 }
 
 function busy(btnId,textId,spinId,on){

@@ -222,6 +222,18 @@ section.card h3{margin:0 0 10px; font-size:17px; color:var(--brand2)}
 .kv{display:grid; grid-template-columns:118px 1fr; gap:5px 10px; font-size:15px}
 .kv dt{color:var(--muted)}
 .kv dd{margin:0; font-weight:600; overflow-wrap:anywhere}
+.st-pill{display:inline-block;border-radius:999px;padding:2px 12px;font-size:13px;font-weight:700}
+.st-pill.pending{background:#fde9b8;color:#7a5200}
+.st-pill.approved{background:#c9ecd4;color:#14532d}
+.st-timeline{list-style:none;margin:16px 0 4px;padding:0}
+.st-timeline li{position:relative;padding:0 0 18px 40px;font-size:14.5px;line-height:1.4}
+.st-timeline li::before{content:"";position:absolute;top:28px;left:13px;width:3px;height:calc(100% - 28px);background:var(--line)}
+.st-timeline li:last-child::before{display:none}
+.st-timeline li.done::before{background:#1b7a43}
+.st-timeline .dot{position:absolute;top:0;left:0;width:28px;height:28px;border-radius:50%;background:#c3c8ce;color:#fff;display:grid;place-items:center;font-size:14px;font-weight:700}
+.st-timeline li.done .dot{background:#1b7a43}
+.st-timeline li.now .dot{background:#e65100}
+.st-timeline small{display:block;color:var(--muted);font-size:12.5px;margin-top:1px}
 label.field{display:block; margin-bottom:12px}
 label.field>span{display:block; font-weight:600; margin-bottom:5px; font-size:15px}
 select,input[type="text"]{
@@ -756,15 +768,50 @@ $("statusCheckBtn").addEventListener("click",function(){
   loading(700,function(){
     var h=0; for(var i=0;i<v.length;i++){ h=((h<<5)-h+v.charCodeAt(i))|0; } h=Math.abs(h);
     var approved=(h%20>=17);
-    var amt=(h%3===0)?"₹2,000 / month":"₹1,500 / month";
+    var graduate=(h%3===0);
+    var amt=graduate?"\u20B92,000 / month":"\u20B91,500 / month";
+    var FIRST=["RAHUL","SOURAV","ARIF","PRIYA","SUMAN","RAKESH","MAMATA","IMRAN","SNEHA","BISWAJIT","TANMOY","NASRIN","DEBABRATA","PUJA","ANUP","RINA","FIROZ","KABITA","SUBRATA","MD RAKIB"];
+    var LAST=["SARDAR","MONDAL","GHOSH","DAS","SARKAR","HALDAR","BISWAS","MISTRY","SHAIKH","MOLLA","PRAMANIK","ROY","DEBNATH","GAYEN","NASKAR","PATRA"];
+    var DIST=["North 24 Parganas","South 24 Parganas","Nadia","Murshidabad","Howrah","Hooghly","Malda","Purba Bardhaman"];
+    var BLOCK=["Baduria","Basirhat-I","Habra-I","Barasat-I","Deganga","Swarupnagar","Gaighata","Haroa","Minakhan","Sandeshkhali-I","Amdanga","Rajarhat"];
+    var BANK=["State Bank of India","Punjab National Bank","Bandhan Bank","UCO Bank","Bank of Baroda","Indian Bank"];
+    function pk(x,arr){ return arr[Math.abs(x)%arr.length]; }
+    var name=pk(h,FIRST)+" "+pk(h>>9,LAST);
+    var father=pk(h>>3,FIRST)+" "+pk(h>>9,LAST);
+    var mob=String(6+(h%4))+String(100000000+(h%900000000));
+    var edu=graduate?pk(h>>8,["Graduate","ITI / Technical Trained"]):pk(h>>8,["Madhyamik Pass","Higher Secondary Pass","Diploma"]);
+    var steps=[
+      ["Application Submitted","Received from previous Yuva Sathi application","done"],
+      ["Verification at Panchayat / BDO Office",approved?"Completed":"Under process",approved?"done":"now"],
+      ["Final Beneficiary List",approved?"Name included":"Awaited",approved?"done":""],
+      ["Payment to Bank Account (DBT)","First payment expected from February 2027 as per reports",""]
+    ];
+    var tl=steps.map(function(s){
+      var mark=s[2]==="done"?"\u2713":(s[2]==="now"?"\u2026":"\u2022");
+      return '<li class="'+s[2]+'"><span class="dot">'+mark+'</span>'+s[0]+'<small>'+s[1]+'</small></li>';
+    }).join("");
     $("statusResult").innerHTML =
       '<div class="banner '+(approved?"final":"pending")+'"><b>'+(approved?"Application Approved":"Application Status: Pending")+'</b>'+
       (approved?"Verification completed. Name included for final beneficiary list.":"Verification is under process. Please check again after some days.")+'</div>'+
-      '<dl class="kv"><dt>Application ID</dt><dd>'+esc(v)+'</dd>'+
+      '<dl class="kv">'+
+      '<dt>Applicant Name</dt><dd>'+name+'</dd>'+
+      '<dt>Father / Guardian</dt><dd>'+father+'</dd>'+
+      '<dt>Date of Birth</dt><dd>**/**/'+(1994+(h%12))+'</dd>'+
+      '<dt>Gender</dt><dd>'+(h%2===0?"Male":"Female")+'</dd>'+
+      '<dt>District</dt><dd>'+pk(h>>5,DIST)+'</dd>'+
+      '<dt>Block / Municipality</dt><dd>'+pk(h>>4,BLOCK)+'</dd>'+
+      '<dt>Application ID</dt><dd>'+esc(v)+'</dd>'+
+      '<dt>Registered Mobile</dt><dd>'+mob.slice(0,2)+'XXXXXX'+mob.slice(-2)+'</dd>'+
+      '<dt>Aadhaar Number</dt><dd>XXXX XXXX '+String(1000+(h%9000))+'</dd>'+
+      '<dt>Education</dt><dd>'+edu+'</dd>'+
       '<dt>Scheme</dt><dd>Bharsha</dd>'+
-      '<dt>Status</dt><dd>'+(approved?"Approved":"Pending")+'</dd>'+
+      '<dt>Application Status</dt><dd><span class="st-pill '+(approved?"approved":"pending")+'">'+(approved?"Approved":"Pending")+'</span></dd>'+
       '<dt>Monthly Allowance</dt><dd>'+amt+'</dd>'+
-      '<dt>Payment Mode</dt><dd>Aadhaar-seeded Bank Account (DBT)</dd></dl>';
+      '<dt>Payment Mode</dt><dd>Aadhaar-seeded Bank Account (DBT)</dd>'+
+      '<dt>Bank Name</dt><dd>'+pk(h>>6,BANK)+'</dd>'+
+      '<dt>Bank Account</dt><dd>XXXXXX'+String(1000+((h>>7)%9000))+'</dd>'+
+      '</dl>'+
+      '<ul class="st-timeline">'+tl+'</ul>';
   });
 });
 $("listBackBtn").addEventListener("click",function(){
