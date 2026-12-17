@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0d3b73">
-<meta name="description" content="Yuva Shakti (Bharsha) application status check by district, registered mobile number and OTP.">
-<title>Yuva Shakti (Bharsha) — Application Status Portal</title>
+<meta name="description" content="Bharsha application status check by district, registered mobile number and OTP.">
+<title>Bharsha — Application Status Portal</title>
 <style>
 *{box-sizing:border-box}
 :root{
@@ -170,19 +170,39 @@ footer a{color:#fff;text-decoration:none;margin-right:18px}
   .timeline li::before{top:28px;left:13px;width:3px;height:100%}
   .timeline .dot{left:0;transform:none}
 }
+
+/* ---------- print slip ---------- */
+#printSlip{display:none}
+@media print{
+  @page{size:A4 portrait;margin:14mm}
+  body{background:#fff}
+  body>*{display:none !important}
+  #printSlip{display:block !important;font-family:Arial,Helvetica,sans-serif;color:#111;border:2px solid #0d3b73;border-radius:6px;padding:22px 26px}
+  #printSlip .slip-head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #0d3b73;padding-bottom:12px;margin-bottom:18px}
+  #printSlip h2{margin:0;font-size:26px;color:#0d3b73}
+  #printSlip .slip-sub{font-size:13px;color:#444;margin-top:3px}
+  #printSlip .slip-status{text-align:center;border:2px solid #d97706;background:#fdf3d7;border-radius:8px;padding:10px 22px;min-width:170px}
+  #printSlip .slip-status.approved{border-color:#1b7a43;background:#e3f4e9}
+  #printSlip .slip-status small{display:block;font-size:11px;letter-spacing:1.5px;color:#555}
+  #printSlip .slip-status b{font-size:28px}
+  #printSlip table{width:100%;border-collapse:collapse;font-size:16px}
+  #printSlip th,#printSlip td{border:1px solid #b9c6d4;padding:11px 14px;text-align:left}
+  #printSlip th{width:38%;background:#eef3f9;color:#0d3b73}
+  #printSlip .slip-foot{margin-top:18px;font-size:11px;color:#777;display:flex;justify-content:space-between}
+}
 </style>
 </head>
 <body>
 <div class="tricolour"></div>
 <div class="topbar"><div class="inner">
-  <span>Yuva Shakti (Bharsha) &nbsp;|&nbsp; Youth Allowance Scheme</span>
+  <span>Bharsha &nbsp;|&nbsp; Youth Allowance Scheme</span>
   <span><a href="index.html">Home</a> &nbsp;·&nbsp; English</span>
 </div></div>
 
 <header class="masthead"><div class="inner">
-  <div class="emblem" aria-hidden="true"><span>YS<small>BHARSHA</small></span></div>
+  <div class="emblem" aria-hidden="true"><span>B<small>BHARSHA</small></span></div>
   <div>
-    <h1>Yuva Shakti (Bharsha)</h1>
+    <h1>Bharsha</h1>
     <p class="dept">Application Status Portal — Check status with your registered mobile number</p>
   </div>
   <div class="helpline">Helpline<b>6292248888</b></div>
@@ -300,12 +320,13 @@ footer a{color:#fff;text-decoration:none;margin-right:18px}
 
 <footer>
   <div class="inner">
-    <span>Yuva Shakti (Bharsha) — Application Status Portal</span>
+    <span>Bharsha — Application Status Portal</span>
     <span><a href="index.html">Home</a><a href="bharosa-list.html">Verification List</a><a href="bharosa-app.html">Officer Login</a></span>
   </div>
   <p class="example-note">Example interface for understanding — not official</p>
 </footer>
 
+<div id="printSlip" aria-hidden="true"></div>
 <script>
 function hashOf(s){var h=0;for(var i=0;i<s.length;i++){h=((h<<5)-h+s.charCodeAt(i))|0;}return Math.abs(h);}
 function pick(h,arr){return arr[h%arr.length];}
@@ -328,7 +349,7 @@ function statusData(district,mobile){
     gender:(h%2===0)?'Male':'Female',
     district:district,
     block:pick(h>>4,BLOCKS),
-    appId:'YS2026'+String(100000+(h%900000)),
+    appId:'BHRS2026'+String(100000+(h%900000)),
     mobile:mobile.slice(0,2)+'XXXXXX'+mobile.slice(-2),
     aadhaar:'XXXX XXXX '+String(1000+(h%9000)),
     bank:pick(h>>6,BANKS),
@@ -368,11 +389,23 @@ function renderResult(district,mobile){
       '<tr><th>District</th><td>'+d.district+'</td><th>Block / Municipality</th><td>'+d.block+'</td></tr>'+
       '<tr><th>Application ID</th><td>'+d.appId+'</td><th>Registered Mobile Number</th><td>'+d.mobile+'</td></tr>'+
       '<tr><th>Aadhaar Number</th><td>'+d.aadhaar+'</td><th>Educational Qualification</th><td>'+d.education+'</td></tr>'+
-      '<tr><th>Scheme</th><td>Yuva Shakti (Bharsha)</td><th>Application Status</th><td>'+statusPill+'</td></tr>'+
+      '<tr><th>Scheme</th><td>Bharsha</td><th>Application Status</th><td>'+statusPill+'</td></tr>'+
       '<tr><th>Monthly Allowance</th><td>'+d.allowance+'</td><th>Payment Mode</th><td>Aadhaar-seeded Bank Account (DBT)</td></tr>'+
       '<tr><th>Bank Name</th><td>'+d.bank+'</td><th>Bank Account Number</th><td>'+d.account+'</td></tr>'+
     '</table>'+
     '<ul class="timeline">'+tl+'</ul>';
+  var today=new Date().toLocaleDateString('en-GB');
+  document.getElementById('printSlip').innerHTML=
+    '<div class="slip-head"><div><h2>Bharsha</h2><div class="slip-sub">Application Status</div></div>'+
+    '<div class="slip-status'+(d.approved?' approved':'')+'"><small>CURRENT STATUS</small><b>'+(d.approved?'Approved':'Pending')+'</b></div></div>'+
+    '<table>'+
+    '<tr><th>Unique ID</th><td>'+d.appId+'</td></tr>'+
+    '<tr><th>Candidate Name</th><td>'+d.name+'</td></tr>'+
+    '<tr><th>District</th><td>'+d.district+'</td></tr>'+
+    '<tr><th>Registered Mobile Number</th><td>'+d.mobile+'</td></tr>'+
+    '<tr><th>Monthly Allowance</th><td>'+d.allowance+'</td></tr>'+
+    '</table>'+
+    '<div class="slip-foot"><span>Bharsha — Application Status</span><span>Date: '+today+'</span></div>';
 }
 
 function busy(btnId,textId,spinId,on){
