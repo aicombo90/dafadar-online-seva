@@ -174,21 +174,39 @@ footer a{color:#fff;text-decoration:none;margin-right:18px}
 /* ---------- print slip ---------- */
 #printSlip{display:none}
 @media print{
-  @page{size:A4 portrait;margin:14mm}
+  @page{size:A4 portrait;margin:12mm}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body{background:#fff}
   body>*{display:none !important}
-  #printSlip{display:block !important;font-family:Arial,Helvetica,sans-serif;color:#111;border:2px solid #0d3b73;border-radius:6px;padding:22px 26px}
-  #printSlip .slip-head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #0d3b73;padding-bottom:12px;margin-bottom:18px}
-  #printSlip h2{margin:0;font-size:26px;color:#0d3b73}
-  #printSlip .slip-sub{font-size:13px;color:#444;margin-top:3px}
-  #printSlip .slip-status{text-align:center;border:2px solid #d97706;background:#fdf3d7;border-radius:8px;padding:10px 22px;min-width:170px}
-  #printSlip .slip-status.approved{border-color:#1b7a43;background:#e3f4e9}
-  #printSlip .slip-status small{display:block;font-size:11px;letter-spacing:1.5px;color:#555}
-  #printSlip .slip-status b{font-size:28px}
-  #printSlip table{width:100%;border-collapse:collapse;font-size:16px}
-  #printSlip th,#printSlip td{border:1px solid #b9c6d4;padding:11px 14px;text-align:left}
-  #printSlip th{width:38%;background:#eef3f9;color:#0d3b73}
-  #printSlip .slip-foot{margin-top:18px;font-size:11px;color:#777;display:flex;justify-content:space-between}
+  #printSlip{display:block !important;font-family:Georgia,"Times New Roman",serif;color:#111}
+  .slip-frame{border:3px double #0d3b73;padding:6px}
+  .slip-inner{border:1.5px solid #0d3b73;padding:26px 30px 20px;position:relative}
+  .slip-tri{height:6px;background:linear-gradient(90deg,#f4932b 0 33.3%,#e8e8e8 33.3% 66.6%,#1a7a3c 66.6% 100%);margin:-26px -30px 18px}
+  .slip-head{display:flex;align-items:center;gap:18px;border-bottom:2.5px solid #0d3b73;padding-bottom:14px}
+  .slip-emblem{width:78px;height:78px;flex:0 0 78px;border-radius:50%;border:3px double #0d3b73;background:radial-gradient(circle,#fff 55%,#dbe8f5);display:grid;place-items:center;text-align:center;color:#0d3b73}
+  .slip-emblem b{font-size:34px;line-height:1}
+  .slip-emblem small{display:block;font-size:8px;letter-spacing:2px;font-weight:700}
+  .slip-title{flex:1;text-align:center}
+  .slip-title .gov{font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:#444}
+  .slip-title h2{margin:2px 0;font-size:34px;letter-spacing:1px;color:#0d3b73;text-transform:uppercase}
+  .slip-title .scheme{font-size:15px;font-style:italic;color:#333}
+  .slip-meta{display:flex;justify-content:space-between;font-size:12.5px;color:#333;margin:12px 2px 4px;font-family:Arial,sans-serif}
+  .slip-doc{text-align:center;margin:14px 0 16px}
+  .slip-doc span{display:inline-block;border:1.5px solid #0d3b73;color:#0d3b73;font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:15px;padding:6px 26px;background:#eef3f9;font-family:Arial,sans-serif}
+  #printSlip table{width:100%;border-collapse:collapse;font-size:16px;font-family:Arial,sans-serif}
+  #printSlip th,#printSlip td{border:1px solid #7d95ad;padding:11px 14px;text-align:left}
+  #printSlip th{width:38%;background:#e8f0f8;color:#0d3b73;font-size:13px;letter-spacing:.6px;text-transform:uppercase}
+  #printSlip td{font-weight:700}
+  .slip-stamp-row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:26px;min-height:110px}
+  .slip-stamp{transform:rotate(-7deg);border:3px double #9a6200;color:#9a6200;border-radius:8px;padding:10px 26px;text-align:center;font-family:Arial,sans-serif;background:rgba(253,243,215,.55)}
+  .slip-stamp.approved{border-color:#1b7a43;color:#1b7a43;background:rgba(227,244,233,.55)}
+  .slip-stamp small{display:block;font-size:10px;letter-spacing:2.5px;font-weight:700}
+  .slip-stamp b{font-size:30px;letter-spacing:2px;text-transform:uppercase}
+  .slip-seal{width:104px;height:104px;border-radius:50%;border:2px dashed #0d3b73;color:#0d3b73;display:grid;place-items:center;text-align:center;font-size:10px;letter-spacing:1.5px;font-weight:700;font-family:Arial,sans-serif;opacity:.75}
+  .slip-sign{display:flex;justify-content:space-between;margin-top:34px;font-family:Arial,sans-serif;font-size:13px;color:#333}
+  .slip-sign div{width:240px;text-align:center}
+  .slip-sign .line{border-top:1.5px solid #333;padding-top:6px}
+  .slip-foot{margin-top:22px;border-top:1px solid #b9c6d4;padding-top:9px;font-size:11px;color:#666;display:flex;justify-content:space-between;font-family:Arial,sans-serif}
 }
 </style>
 </head>
@@ -377,17 +395,27 @@ function renderResult(district,mobile){
         : '<span class="pill pill-pending">Pending</span>')+'</td></tr>'+
     '</table>';
   var today=new Date().toLocaleDateString('en-GB');
+  var now=new Date();
   document.getElementById('printSlip').innerHTML=
-    '<div class="slip-head"><div><h2>Bharsha</h2><div class="slip-sub">Application Status</div></div>'+
-    '<div class="slip-status'+(d.approved?' approved':'')+'"><small>CURRENT STATUS</small><b>'+(d.approved?'Approved':'Pending')+'</b></div></div>'+
+    '<div class="slip-frame"><div class="slip-inner"><div class="slip-tri"></div>'+
+    '<div class="slip-head"><div class="slip-emblem"><span><b>B</b><small>BHARSHA</small></span></div>'+
+    '<div class="slip-title"><div class="gov">Youth Allowance Scheme</div><h2>Bharsha</h2><div class="scheme">Application Status Portal</div></div>'+
+    '<div class="slip-emblem"><span><b>B</b><small>BHARSHA</small></span></div></div>'+
+    '<div class="slip-meta"><span>Ref. No.: '+d.appId+'</span><span>Date: '+today+'</span></div>'+
+    '<div class="slip-doc"><span>Application Status Slip</span></div>'+
     '<table>'+
     '<tr><th>Unique ID</th><td>'+d.appId+'</td></tr>'+
     '<tr><th>Candidate Name</th><td>'+d.name+'</td></tr>'+
     '<tr><th>District</th><td>'+d.district+'</td></tr>'+
     '<tr><th>Registered Mobile Number</th><td>'+d.mobile+'</td></tr>'+
     '<tr><th>Monthly Allowance</th><td>'+d.allowance+'</td></tr>'+
+    '<tr><th>Current Status</th><td>'+(d.approved?'Approved':'Pending')+'</td></tr>'+
     '</table>'+
-    '<div class="slip-foot"><span>Bharsha \u2014 Application Status</span><span>Date: '+today+'</span></div>';
+    '<div class="slip-stamp-row"><div class="slip-stamp'+(d.approved?' approved':'')+'"><small>Current Status</small><b>'+(d.approved?'Approved':'Pending')+'</b></div>'+
+    '<div class="slip-seal">BHARSHA<br>OFFICE SEAL</div></div>'+
+    '<div class="slip-sign"><div><div class="line">Candidate Signature</div></div><div><div class="line">Authorised Signatory</div></div></div>'+
+    '<div class="slip-foot"><span>Computer generated status slip \u2014 Bharsha Application Status Portal</span><span>Generated: '+now.toLocaleString('en-GB')+'</span></div>'+
+    '</div></div>';
 }
 
 function busy(btnId,textId,spinId,on){
