@@ -310,7 +310,8 @@ footer a{color:#fff;text-decoration:none;margin-right:18px}
 function hashOf(s){var h=0;for(var i=0;i<s.length;i++){h=((h<<5)-h+s.charCodeAt(i))|0;}return Math.abs(h);}
 function pick(h,arr){return arr[h%arr.length];}
 
-var FIRST=['RAHUL','SOURAV','ARIF','PRIYA','SUMAN','RAKESH','MAMATA','IMRAN','SNEHA','BISWAJIT','TANMOY','NASRIN','DEBABRATA','PUJA','SK','ANUP','RINA','FIROZ','KABITA','SUBRATA'];
+var FIRST=['RAHUL','SOURAV','ARIF','PRIYA','SUMAN','RAKESH','MAMATA','IMRAN','SNEHA','BISWAJIT','TANMOY','NASRIN','DEBABRATA','PUJA','ANUP','RINA','FIROZ','KABITA','SUBRATA','MD RAKIB'];
+var LAST=['SARDAR','MONDAL','GHOSH','DAS','SARKAR','HALDAR','BISWAS','MISTRY','SHAIKH','MOLLA','PRAMANIK','ROY','DEBNATH','GAYEN','NASKAR','PATRA'];
 var BLOCKS=['Baduria','Basirhat-I','Habra-I','Barasat-I','Deganga','Swarupnagar','Gaighata','Haroa','Minakhan','Sandeshkhali-I','Amdanga','Rajarhat'];
 var BANKS=['State Bank of India','Punjab National Bank','Bandhan Bank','UCO Bank','Bank of Baroda','Indian Bank'];
 var EDU=['Madhyamik Pass','Higher Secondary Pass','Graduate','ITI / Technical Trained','Diploma'];
@@ -321,8 +322,8 @@ function statusData(district,mobile){
   var graduate=(h%3===0);
   return {
     h:h, approved:approved,
-    name:pick(h,FIRST)+' '+String.fromCharCode(65+(h%26))+'*****',
-    father:pick(h>>3,FIRST)+' '+String.fromCharCode(65+((h>>5)%26))+'*****',
+    name:pick(h,FIRST)+' '+pick(h>>9,LAST),
+    father:pick(h>>3,FIRST)+' '+pick(h>>9,LAST),
     dob:'**/**/'+(1994+(h%12)),
     gender:(h%2===0)?'Male':'Female',
     district:district,
@@ -358,7 +359,8 @@ function renderResult(district,mobile){
       '<div><b>'+(d.approved?'Application Approved':'Application Status: Pending')+'</b>'+
       '<span>'+(d.approved
         ? 'Verification completed. Your name is included for the final beneficiary list.'
-        : 'Verification is under process. Please check again after some days.')+'</span></div>'+
+        : 'Verification is under process. Please check again after some days.')+'</span>'+
+      '<span style="margin-top:5px"><b style="display:inline;font-size:14px">Application ID:</b> '+d.appId+' &nbsp;|&nbsp; <b style="display:inline;font-size:14px">District:</b> '+d.district+' &nbsp;|&nbsp; <b style="display:inline;font-size:14px">Monthly Allowance:</b> '+d.allowance+'</span></div>'+
     '</div>'+
     '<table class="details">'+
       '<tr><th>Applicant Name</th><td>'+d.name+'</td><th>Father / Guardian Name</th><td>'+d.father+'</td></tr>'+
