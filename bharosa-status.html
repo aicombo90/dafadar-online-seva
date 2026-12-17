@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f06400">
+<meta name="description" content="যুবশক্তি (ভরসা) স্ট্যাটাস চেকের উদাহরণ/ডেমো পেজ — Application ID দিয়ে এবং মোবাইল নম্বর + OTP দিয়ে স্ট্যাটাস দেখার পদ্ধতি বোঝার জন্য। এটি সরকারি পোর্টাল নয়।">
+<title>যুবশক্তি (ভরসা) স্ট্যাটাস চেক — উদাহরণ পেজ | দফাদার অনলাইন সেবা</title>
+<link rel="icon" href="bharosa-icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fdf3e3; --card:#fff; --ink:#1f1a17; --muted:#7a6f66;
+  --line:#f0e2d2; --brand:#f06400; --brand2:#d95300;
+  --brand-soft:#fff1e3; --green:#15803d; --green-soft:#dcfce7;
+  --amber:#9a6200; --amber-soft:#fdf0d3; --red:#c2410c;
+  --shadow:0 10px 34px rgba(160,80,10,.14);
+}
+*{box-sizing:border-box}
+body{
+  margin:0; color:var(--ink);
+  font-family:"Hind Siliguri","Inter",system-ui,sans-serif;
+  background:linear-gradient(180deg,#fffaf2 0%,#fdf3e3 55%,#fbeed6 100%);
+  min-height:100dvh;
+}
+button,input{font:inherit}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px 40px}
+.demo-ribbon{
+  background:#7c2d12;color:#fff;text-align:center;
+  padding:10px 14px;font-size:14.5px;font-weight:600;line-height:1.45;
+}
+.demo-ribbon b{background:#fff;color:#7c2d12;border-radius:6px;padding:1px 8px;margin-right:6px;white-space:nowrap}
+header{padding:20px 0 6px}
+.head-row{display:flex;align-items:center;gap:14px}
+.logo{
+  width:58px;height:58px;flex:0 0 58px;border-radius:16px;
+  background:linear-gradient(145deg,#fb8c1a,#f06400 70%);color:#fff;
+  display:grid;place-items:center;font-family:"Inter",sans-serif;
+  font-weight:800;font-size:32px;box-shadow:0 6px 16px rgba(240,100,0,.30);
+}
+h1{margin:0;font-size:26px;line-height:1.15;font-weight:700}
+.sub{margin:3px 0 0;color:var(--muted);font-size:15px;line-height:1.4}
+.home-link{display:inline-block;margin-top:12px;color:var(--brand2);font-weight:600;text-decoration:none;font-size:15px}
+.card{
+  background:var(--card);border-radius:22px;padding:20px 18px;
+  margin-top:16px;box-shadow:0 8px 28px rgba(160,80,10,.10);
+}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--brand-soft);border-radius:16px;padding:6px}
+.tab{
+  border:0;background:transparent;border-radius:12px;min-height:56px;
+  font-weight:700;font-size:16px;color:var(--muted);cursor:pointer;padding:8px 6px;line-height:1.3;
+}
+.tab small{display:block;font-weight:500;font-size:12.5px}
+.tab.active{background:linear-gradient(90deg,#f06400,#fb8c1a);color:#fff;box-shadow:0 6px 16px rgba(240,100,0,.30)}
+.panel{display:none;margin-top:18px}
+.panel.active{display:block}
+.panel h2{margin:0 0 6px;font-size:20px}
+.panel .lead{margin:0 0 16px;color:var(--muted);font-size:15px;line-height:1.55}
+label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
+input[type="text"],input[type="tel"]{
+  width:100%;min-height:56px;border:1.5px solid var(--line);border-radius:14px;
+  padding:10px 14px;font-size:18px;background:#fff;color:var(--ink);outline:none;
+}
+input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(240,100,0,.15)}
+.hint{font-size:13.5px;color:var(--muted);margin-top:6px;line-height:1.5}
+.err{display:none;color:var(--red);font-weight:600;font-size:14.5px;margin-top:10px}
+.btn{
+  width:100%;margin-top:18px;min-height:58px;border:0;border-radius:16px;
+  background:linear-gradient(90deg,#f06400,#fb8c1a);color:#fff;
+  font-size:18px;font-weight:700;cursor:pointer;
+  box-shadow:0 10px 24px rgba(240,100,0,.32);
+}
+.btn:active{filter:brightness(.96)}
+.btn[disabled]{opacity:.65;cursor:wait}
+.btn-ghost{
+  width:100%;margin-top:10px;min-height:50px;border:1.5px solid var(--line);
+  border-radius:14px;background:#fff;color:var(--brand2);font-weight:700;font-size:16px;cursor:pointer;
+}
+.spinner{
+  display:none;width:22px;height:22px;border:3px solid rgba(255,255,255,.4);
+  border-top-color:#fff;border-radius:50%;margin:0 auto;animation:spin .7s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.otp-note{
+  background:var(--amber-soft);border:1px solid #f3ddab;border-radius:14px;
+  padding:12px 14px;font-size:14.5px;line-height:1.55;margin-top:14px;
+}
+.sent-note{
+  display:none;background:var(--green-soft);border:1px solid #a7e8bd;border-radius:14px;
+  padding:12px 14px;font-size:15px;line-height:1.55;margin-top:14px;
+}
+.result{display:none;margin-top:20px;border-top:2px dashed var(--line);padding-top:18px}
+.result.show{display:block}
+.status-badge{
+  display:flex;align-items:center;gap:12px;border-radius:16px;padding:14px;
+  background:var(--green-soft);border:1px solid #a7e8bd;
+}
+.status-badge.pending{background:var(--amber-soft);border-color:#f3ddab}
+.status-ico{
+  width:46px;height:46px;flex:0 0 46px;border-radius:50%;background:var(--green);
+  color:#fff;display:grid;place-items:center;font-size:24px;font-weight:700;
+}
+.status-badge.pending .status-ico{background:#d97706}
+.status-badge b{font-size:18px;line-height:1.3;display:block}
+.status-badge span{font-size:14px;color:var(--muted);line-height:1.4;display:block}
+.rows{margin-top:14px}
+.row{
+  display:flex;justify-content:space-between;gap:16px;padding:11px 2px;
+  border-bottom:1px solid var(--line);font-size:15.5px;
+}
+.row:last-child{border-bottom:0}
+.row .k{color:var(--muted);flex:0 0 auto}
+.row .v{font-weight:600;text-align:right;word-break:break-all}
+.timeline{margin:16px 0 4px;padding:0;list-style:none}
+.timeline li{position:relative;padding:0 0 18px 34px;font-size:15.5px;line-height:1.45}
+.timeline li::before{
+  content:"";position:absolute;left:10px;top:24px;bottom:0;width:2px;background:var(--line);
+}
+.timeline li:last-child::before{display:none}
+.timeline .dot{
+  position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;
+  background:#e7ddd2;color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700;
+}
+.timeline li.done .dot{background:var(--green)}
+.timeline li.now .dot{background:#d97706}
+.timeline small{display:block;color:var(--muted);font-size:13.5px}
+.example-tag{
+  display:inline-block;background:#7c2d12;color:#fff;border-radius:999px;
+  padding:2px 12px;font-size:13px;font-weight:700;margin-bottom:10px;
+}
+.foot-note{margin-top:18px;font-size:14px;color:var(--muted);line-height:1.65;text-align:center}
+.foot-note a{color:var(--brand2);font-weight:600}
+@media (max-width:380px){h1{font-size:23px}.tab{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="demo-ribbon"><b>উদাহরণ / ডেমো</b> এটি সরকারি পোর্টাল নয় — স্ট্যাটাস দেখার পদ্ধতি বোঝার জন্য আন্দাজে বানানো পেজ। এখানে দেখানো তথ্য আসল নয়।</div>
+
+<div class="wrap">
+  <header>
+    <div class="head-row">
+      <div class="logo" aria-hidden="true">B</div>
+      <div>
+        <h1>যুবশক্তি (ভরসা) স্ট্যাটাস চেক</h1>
+        <p class="sub">Application ID দিয়ে অথবা মোবাইল নম্বর + OTP দিয়ে — উদাহরণ পেজ</p>
+      </div>
+    </div>
+    <a class="home-link" href="index.html">← দফাদার অনলাইন সেবা হোম</a>
+  </header>
+
+  <div class="card">
+    <div class="tabs" role="tablist" aria-label="স্ট্যাটাস চেকের পদ্ধতি">
+      <button class="tab active" id="tabAppId" role="tab" aria-selected="true" onclick="showTab('appid')">🪪 Application ID দিয়ে<small>আবেদনের আইডি নম্বর</small></button>
+      <button class="tab" id="tabOtp" role="tab" aria-selected="false" onclick="showTab('otp')">📱 মোবাইল + OTP দিয়ে<small>মোবাইল নম্বরে OTP</small></button>
+    </div>
+
+    <!-- ===== Option 1: Application ID ===== -->
+    <section class="panel active" id="panelAppId" aria-label="Application ID দিয়ে স্ট্যাটাস চেক">
+      <h2>Application ID দিয়ে স্ট্যাটাস দেখুন</h2>
+      <p class="lead">ভেরিফিকেশন লিস্টে থাকা আপনার Application ID নম্বরটি বসিয়ে “স্ট্যাটাস দেখুন” চাপুন।</p>
+      <label for="appIdInput">Application ID</label>
+      <input type="text" id="appIdInput" placeholder="যেমন: 123456789" autocomplete="off" inputmode="text">
+      <div class="hint">উদাহরণ পেজ বলে যেকোনো আইডি বসালেই উদাহরণ স্ট্যাটাস দেখাবে।</div>
+      <div class="err" id="appIdErr">⚠️ Application ID বসান (কমপক্ষে ৪টি অক্ষর/সংখ্যা)।</div>
+      <button class="btn" id="appIdBtn" onclick="checkByAppId()"><span id="appIdBtnText">🔍 স্ট্যাটাস দেখুন</span><span class="spinner" id="appIdSpin"></span></button>
+      <div class="result" id="appIdResult"></div>
+    </section>
+
+    <!-- ===== Option 2: Mobile + OTP ===== -->
+    <section class="panel" id="panelOtp" aria-label="মোবাইল নম্বর ও OTP দিয়ে স্ট্যাটাস চেক">
+      <h2>মোবাইল নম্বর দিয়ে স্ট্যাটাস দেখুন</h2>
+      <p class="lead">আবেদনের সময় দেওয়া মোবাইল নম্বরটি বসান। নম্বরে OTP আসবে, OTP বসালেই স্ট্যাটাস দেখা যাবে — অন্নপূর্ণা ভাণ্ডারের Family Level Data Collection পোর্টালের মতো করে।</p>
+
+      <div id="mobileStep">
+        <label for="mobileInput">মোবাইল নম্বর</label>
+        <input type="tel" id="mobileInput" placeholder="১০ সংখ্যার মোবাইল নম্বর" maxlength="10" inputmode="numeric" autocomplete="tel">
+        <div class="err" id="mobileErr">⚠️ সঠিক ১০ সংখ্যার মোবাইল নম্বর বসান।</div>
+        <button class="btn" id="sendOtpBtn" onclick="sendOtp()"><span id="sendOtpText">📩 OTP পাঠান</span><span class="spinner" id="sendOtpSpin"></span></button>
+      </div>
+
+      <div id="otpStep" style="display:none">
+        <div class="sent-note" id="sentNote"></div>
+        <label for="otpInput">OTP বসান</label>
+        <input type="tel" id="otpInput" placeholder="OTP নম্বর" maxlength="6" inputmode="numeric" autocomplete="one-time-code">
+        <div class="otp-note">ℹ️ এটি উদাহরণ পেজ — এখানে <b>যেকোনো ছোট সংখ্যা</b> OTP হিসেবে বসালেই চলবে। আসল সরকারি পোর্টালের OTP কাউকে কখনো দেবেন না।</div>
+        <div class="err" id="otpErr">⚠️ OTP ঘরে যেকোনো একটি সংখ্যা বসান।</div>
+        <button class="btn" id="verifyOtpBtn" onclick="verifyOtp()"><span id="verifyOtpText">✅ OTP যাচাই করে স্ট্যাটাস দেখুন</span><span class="spinner" id="verifyOtpSpin"></span></button>
+        <button class="btn-ghost" onclick="backToMobile()">← অন্য মোবাইল নম্বর দেব</button>
+      </div>
+
+      <div class="result" id="otpResult"></div>
+    </section>
+  </div>
+
+  <p class="foot-note">
+    ⚠️ মনে রাখবেন: এই পেজের স্ট্যাটাস <b>উদাহরণ মাত্র</b> — আসল ভেরিফিকেশনের খবর পঞ্চায়েত/BDO অফিসের লিস্টেই জানা যাবে।<br>
+    <a href="bharosa-list.html">📋 ভেরিফিকেশন লিস্ট দেখুন</a> &nbsp;•&nbsp; <a href="index.html">🏠 হোম পেজ</a><br>
+    দফাদার অনলাইন সেবা
+  </p>
+</div>
+
+<script>
+function showTab(which){
+  var isApp = which === 'appid';
+  document.getElementById('tabAppId').classList.toggle('active', isApp);
+  document.getElementById('tabOtp').classList.toggle('active', !isApp);
+  document.getElementById('tabAppId').setAttribute('aria-selected', isApp);
+  document.getElementById('tabOtp').setAttribute('aria-selected', !isApp);
+  document.getElementById('panelAppId').classList.toggle('active', isApp);
+  document.getElementById('panelOtp').classList.toggle('active', !isApp);
+  if(location.hash !== '#' + which) history.replaceState(null, '', '#' + which);
+}
+if(location.hash === '#otp') showTab('otp');
+
+/* Deterministic example status from the typed ID / mobile number */
+function hashOf(s){
+  var h = 0;
+  for(var i = 0; i < s.length; i++){ h = ((h << 5) - h + s.charCodeAt(i)) | 0; }
+  return Math.abs(h);
+}
+var STATUSES = [
+  {key:'done',    title:'ভেরিফিকেশন সম্পূর্ণ হয়েছে',        sub:'আপনার তথ্য যাচাই শেষ — ফাইনাল লিস্টের জন্য অপেক্ষা করুন', pending:false},
+  {key:'done',    title:'ভেরিফিকেশন সম্পূর্ণ হয়েছে',        sub:'আপনার তথ্য যাচাই শেষ — ফাইনাল লিস্টের জন্য অপেক্ষা করুন', pending:false},
+  {key:'checking',title:'ভেরিফিকেশন চলছে',                  sub:'অফিসার আপনার তথ্য যাচাই করছেন — কিছুদিন পর আবার দেখুন', pending:true},
+  {key:'docs',    title:'নথি যাচাই বাকি আছে',               sub:'কিছু নথি আবার দেখা হতে পারে — পঞ্চায়েতে খোঁজ রাখুন', pending:true},
+  {key:'final',   title:'ফাইনাল লিস্টের জন্য অপেক্ষমাণ',      sub:'ভেরিফিকেশন শেষ, চূড়ান্ত তালিকা প্রকাশের অপেক্ষায়', pending:true}
+];
+function bnNum(n){ return String(n).replace(/\d/g, function(d){ return '০১২৩৪৫৬৭৮৯'[d]; }); }
+
+function renderResult(el, seedText, idLabel, idValue){
+  var h = hashOf(seedText);
+  var st = STATUSES[h % STATUSES.length];
+  var amount = (h % 3 === 0) ? '₹২,০০০ / মাস (স্নাতক / কারিগরি প্রশিক্ষিত)' : '₹১,৫০০ / মাস';
+  var steps = [
+    {t:'আবেদন জমা পড়েছে', s:'পুরনো যুবসাথী আবেদন থেকে নেওয়া', state:'done'},
+    {t:'পঞ্চায়েত/BDO অফিসে ভেরিফিকেশন', s: st.key === 'checking' || st.key === 'docs' ? 'এখন এই ধাপ চলছে' : 'সম্পূর্ণ', state: (st.key === 'checking' || st.key === 'docs') ? 'now' : 'done'},
+    {t:'ফাইনাল লিস্ট প্রকাশ', s:'লিস্ট বের হলে নাম মিলিয়ে দেখুন', state: st.key === 'final' ? 'now' : ''},
+    {t:'ব্যাংক অ্যাকাউন্টে টাকা (DBT)', s:'খবর অনুযায়ী ২০২৭ সালের ফেব্রুয়ারি থেকে প্রথম টাকা', state:''}
+  ];
+  var tl = steps.map(function(x){
+    var mark = x.state === 'done' ? '✓' : (x.state === 'now' ? '…' : '•');
+    return '<li class="' + x.state + '"><span class="dot">' + mark + '</span>' + x.t + '<small>' + x.s + '</small></li>';
+  }).join('');
+  el.innerHTML =
+    '<span class="example-tag">উদাহরণ স্ট্যাটাস</span>' +
+    '<div class="status-badge' + (st.pending ? ' pending' : '') + '">' +
+      '<div class="status-ico">' + (st.pending ? '⏳' : '✓') + '</div>' +
+      '<div><b>' + st.title + '</b><span>' + st.sub + '</span></div>' +
+    '</div>' +
+    '<div class="rows">' +
+      '<div class="row"><span class="k">আবেদনকারী</span><span class="v">উদাহরণ আবেদনকারী</span></div>' +
+      '<div class="row"><span class="k">' + idLabel + '</span><span class="v">' + idValue + '</span></div>' +
+      '<div class="row"><span class="k">প্রকল্প</span><span class="v">যুবশক্তি (ভরসা)</span></div>' +
+      '<div class="row"><span class="k">সম্ভাব্য ভাতা</span><span class="v">' + amount + '</span></div>' +
+      '<div class="row"><span class="k">টাকা পাওয়ার মাধ্যম</span><span class="v">আধার-সংযুক্ত ব্যাংক অ্যাকাউন্ট (DBT)</span></div>' +
+    '</div>' +
+    '<ul class="timeline">' + tl + '</ul>' +
+    '<div class="otp-note">ℹ️ উপরের তথ্য শুধু বোঝার জন্য উদাহরণ। আপনার আসল অবস্থা জানতে পঞ্চায়েত/BDO অফিসের ভেরিফিকেশন লিস্টে নাম মিলিয়ে দেখুন।</div>';
+  el.classList.add('show');
+  el.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+function busy(btnId, textId, spinId, on){
+  document.getElementById(btnId).disabled = on;
+  document.getElementById(textId).style.display = on ? 'none' : '';
+  document.getElementById(spinId).style.display = on ? 'block' : 'none';
+}
+
+/* ---- Option 1 ---- */
+function checkByAppId(){
+  var v = document.getElementById('appIdInput').value.trim();
+  var err = document.getElementById('appIdErr');
+  if(v.length < 4){ err.style.display = 'block'; return; }
+  err.style.display = 'none';
+  busy('appIdBtn','appIdBtnText','appIdSpin', true);
+  setTimeout(function(){
+    busy('appIdBtn','appIdBtnText','appIdSpin', false);
+    renderResult(document.getElementById('appIdResult'), 'app:' + v.toUpperCase(), 'Application ID', v.replace(/[<>&"]/g,''));
+  }, 900);
+}
+document.getElementById('appIdInput').addEventListener('keydown', function(e){ if(e.key === 'Enter') checkByAppId(); });
+
+/* ---- Option 2 ---- */
+var currentMobile = '';
+function sendOtp(){
+  var v = document.getElementById('mobileInput').value.replace(/\D/g,'');
+  var err = document.getElementById('mobileErr');
+  if(!/^[6-9]\d{9}$/.test(v)){ err.style.display = 'block'; return; }
+  err.style.display = 'none';
+  busy('sendOtpBtn','sendOtpText','sendOtpSpin', true);
+  setTimeout(function(){
+    busy('sendOtpBtn','sendOtpText','sendOtpSpin', false);
+    currentMobile = v;
+    document.getElementById('mobileStep').style.display = 'none';
+    document.getElementById('otpStep').style.display = 'block';
+    var note = document.getElementById('sentNote');
+    note.style.display = 'block';
+    note.innerHTML = '✅ <b>' + bnNum(v.slice(0,2)) + 'XXXXXX' + bnNum(v.slice(-2)) + '</b> নম্বরে OTP পাঠানো হয়েছে (উদাহরণ)। নিচে OTP বসান।';
+    document.getElementById('otpInput').focus();
+  }, 900);
+}
+function verifyOtp(){
+  var v = document.getElementById('otpInput').value.replace(/\D/g,'');
+  var err = document.getElementById('otpErr');
+  if(v.length < 1){ err.style.display = 'block'; return; }  /* demo: any small number works */
+  err.style.display = 'none';
+  busy('verifyOtpBtn','verifyOtpText','verifyOtpSpin', true);
+  setTimeout(function(){
+    busy('verifyOtpBtn','verifyOtpText','verifyOtpSpin', false);
+    renderResult(
+      document.getElementById('otpResult'),
+      'mob:' + currentMobile,
+      'মোবাইল নম্বর',
+      bnNum(currentMobile.slice(0,2)) + 'XXXXXX' + bnNum(currentMobile.slice(-2))
+    );
+  }, 900);
+}
+function backToMobile(){
+  document.getElementById('otpStep').style.display = 'none';
+  document.getElementById('mobileStep').style.display = 'block';
+  document.getElementById('otpResult').classList.remove('show');
+  document.getElementById('otpInput').value = '';
+}
+document.getElementById('mobileInput').addEventListener('keydown', function(e){ if(e.key === 'Enter') sendOtp(); });
+document.getElementById('otpInput').addEventListener('keydown', function(e){ if(e.key === 'Enter') verifyOtp(); });
+</script>
+</body>
+</html>
