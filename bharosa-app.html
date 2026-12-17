@@ -401,6 +401,14 @@ footer{
         <span class="opt-chev" aria-hidden="true">›</span>
       </button>
 
+      <button type="button" class="option" id="optStatus" aria-pressed="false">
+        <span class="opt-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+        </span>
+        <span class="opt-label">Check Application Status</span>
+        <span class="opt-chev" aria-hidden="true">›</span>
+      </button>
+
       <div class="delete-wrap">
         <button type="button" class="delete-link" id="deleteDraftBtn">Delete draft</button>
         <div class="delete-confirm" id="deleteConfirm" hidden>
@@ -441,6 +449,18 @@ footer{
     </div>
     <p class="list-count" id="listCount"></p>
     <div id="list"></div>
+  </main>
+
+  <main id="statusView" hidden>
+    <button type="button" class="back-btn" id="statusBackBtn">‹ Candidate Verification</button>
+    <h2 class="list-title">Check Application Status</h2>
+    <section class="card">
+      <label class="field"><span>Application ID</span>
+        <input type="text" id="statusAppId" placeholder="Enter Application ID" autocomplete="off">
+      </label>
+      <button type="button" class="next-btn" id="statusCheckBtn" style="margin-top:4px">Check Status</button>
+      <div id="statusResult" style="margin-top:14px"></div>
+    </section>
   </main>
 
   <main id="detailView" hidden></main>
@@ -657,6 +677,7 @@ function showView(name){
   $("homeView").hidden = name!=="home";
   $("listView").hidden = name!=="list";
   $("detailView").hidden = name!=="detail";
+  $("statusView").hidden = name!=="status";
   if(name!=="detail") $("actionBar").hidden = true;
   window.scrollTo(0,0);
 }
@@ -701,16 +722,21 @@ function highlight(name,q){
 /* ---------------- Home ---------------- */
 function renderOption(){
   var isNew = state.option==="new";
+  var isStatus = state.option==="status";
   $("optNew").classList.toggle("selected", isNew);
-  $("optDrafts").classList.toggle("selected", !isNew);
+  $("optDrafts").classList.toggle("selected", !isNew && !isStatus);
+  $("optStatus").classList.toggle("selected", isStatus);
   $("optNew").setAttribute("aria-pressed", isNew ? "true" : "false");
-  $("optDrafts").setAttribute("aria-pressed", isNew ? "false" : "true");
+  $("optDrafts").setAttribute("aria-pressed", (!isNew && !isStatus) ? "true" : "false");
+  $("optStatus").setAttribute("aria-pressed", isStatus ? "true" : "false");
   var hasDraft = accounts.some(function(a){ return a.status==="draft"; });
   $("savedChip").textContent = hasDraft ? "Saved Dec 4, 6:57 AM" : "No saved drafts";
 }
 $("optNew").addEventListener("click",function(){ state.option="new"; renderOption(); });
 $("optDrafts").addEventListener("click",function(){ state.option="drafts"; renderOption(); });
+$("optStatus").addEventListener("click",function(){ state.option="status"; renderOption(); });
 $("nextBtn").addEventListener("click",function(){
+  if(state.option==="status"){ loading(600,function(){ showView("status"); }); return; }
   var drafts = state.option==="drafts";
   loading(750,function(){
     state.filter = drafts ? "draft" : "all";
@@ -720,6 +746,25 @@ $("nextBtn").addEventListener("click",function(){
     });
     showView("list");
     renderList();
+  });
+});
+
+$("statusBackBtn").addEventListener("click",function(){ loading(400,function(){ showView("home"); renderOption(); }); });
+$("statusCheckBtn").addEventListener("click",function(){
+  var v=$("statusAppId").value.trim();
+  if(v.length<4){ toast("Please enter Application ID"); return; }
+  loading(700,function(){
+    var h=0; for(var i=0;i<v.length;i++){ h=((h<<5)-h+v.charCodeAt(i))|0; } h=Math.abs(h);
+    var approved=(h%20>=17);
+    var amt=(h%3===0)?"₹2,000 / month":"₹1,500 / month";
+    $("statusResult").innerHTML =
+      '<div class="banner '+(approved?"final":"pending")+'"><b>'+(approved?"Application Approved":"Application Status: Pending")+'</b>'+
+      (approved?"Verification completed. Name included for final beneficiary list.":"Verification is under process. Please check again after some days.")+'</div>'+
+      '<dl class="kv"><dt>Application ID</dt><dd>'+esc(v)+'</dd>'+
+      '<dt>Scheme</dt><dd>Yuva Shakti (Bharsha)</dd>'+
+      '<dt>Status</dt><dd>'+(approved?"Approved":"Pending")+'</dd>'+
+      '<dt>Monthly Allowance</dt><dd>'+amt+'</dd>'+
+      '<dt>Payment Mode</dt><dd>Aadhaar-seeded Bank Account (DBT)</dd></dl>';
   });
 });
 $("listBackBtn").addEventListener("click",function(){
