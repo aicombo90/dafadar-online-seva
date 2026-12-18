@@ -781,8 +781,9 @@ $("statusCheckBtn").addEventListener("click",function(){
     var mob=String(6+(h%4))+String(100000000+(h%900000000));
     var edu=graduate?pk(h>>8,["Graduate","ITI / Technical Trained"]):pk(h>>8,["Madhyamik Pass","Higher Secondary Pass","Diploma"]);
     var steps=[
-      ["Verification Approved","Completed at Panchayat / BDO Office","done"],
-      ["Final Beneficiary List",approved?"Name included":"Awaited",approved?"done":"now"],
+      ["Verification Submitted","Submitted at Panchayat / BDO Office","done"],
+      ["State Level Verification",approved?"Approved at state level":"Under process at state level",approved?"done":"now"],
+      ["Final Beneficiary List",approved?"Name included":"Awaited",approved?"done":""],
       ["Payment to Bank Account (DBT)","First payment expected from February 2027 as per reports",""]
     ];
     var tl=steps.map(function(s){
@@ -791,7 +792,7 @@ $("statusCheckBtn").addEventListener("click",function(){
     }).join("");
     $("statusResult").innerHTML =
       '<div class="banner '+(approved?"final":"pending")+'"><b>'+(approved?"Application Approved":"Application Status: Pending")+'</b>'+
-      (approved?"Verification approved. Name included in final beneficiary list.":"Verification approved. Final beneficiary list is awaited. Please check again after some days.")+'</div>'+
+      (approved?"State level verification approved. Name included in final beneficiary list.":"Verification submitted. State level verification is under process. Please check again after some days.")+'</div>'+
       '<dl class="kv">'+
       '<dt>Applicant Name</dt><dd>'+name+'</dd>'+
       '<dt>Father / Guardian</dt><dd>'+father+'</dd>'+
