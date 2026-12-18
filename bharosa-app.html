@@ -781,9 +781,8 @@ $("statusCheckBtn").addEventListener("click",function(){
     var mob=String(6+(h%4))+String(100000000+(h%900000000));
     var edu=graduate?pk(h>>8,["Graduate","ITI / Technical Trained"]):pk(h>>8,["Madhyamik Pass","Higher Secondary Pass","Diploma"]);
     var steps=[
-      ["Application Submitted","Received from previous Yuva Sathi application","done"],
-      ["Verification at Panchayat / BDO Office",approved?"Completed":"Under process",approved?"done":"now"],
-      ["Final Beneficiary List",approved?"Name included":"Awaited",approved?"done":""],
+      ["Verification Approved","Completed at Panchayat / BDO Office","done"],
+      ["Final Beneficiary List",approved?"Name included":"Awaited",approved?"done":"now"],
       ["Payment to Bank Account (DBT)","First payment expected from February 2027 as per reports",""]
     ];
     var tl=steps.map(function(s){
@@ -792,7 +791,7 @@ $("statusCheckBtn").addEventListener("click",function(){
     }).join("");
     $("statusResult").innerHTML =
       '<div class="banner '+(approved?"final":"pending")+'"><b>'+(approved?"Application Approved":"Application Status: Pending")+'</b>'+
-      (approved?"Verification completed. Name included for final beneficiary list.":"Verification is under process. Please check again after some days.")+'</div>'+
+      (approved?"Verification approved. Name included in final beneficiary list.":"Verification approved. Final beneficiary list is awaited. Please check again after some days.")+'</div>'+
       '<dl class="kv">'+
       '<dt>Applicant Name</dt><dd>'+name+'</dd>'+
       '<dt>Father / Guardian</dt><dd>'+father+'</dd>'+
